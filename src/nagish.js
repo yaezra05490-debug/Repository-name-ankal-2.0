@@ -99,7 +99,7 @@
       '<p>אנו רואים חשיבות רבה במתן שירות שוויוני ונגיש לכל אדם, כולל אנשים עם מוגבלות, ופועלים להנגיש את האתר ' +
       'בהתאם לחוק שוויון זכויות לאנשים עם מוגבלות, התשנ"ח-1998, ולתקנות שוויון זכויות לאנשים עם מוגבלות (התאמות נגישות לשירות), התשע"ג-2013.</p>' +
       '<h3>רמת הנגישות</h3><p>האתר מותאם ככל הניתן לתקן הישראלי ת"י 5568, המבוסס על הנחיות WCAG 2.0 ברמה AA של ארגון W3C. ' +
-      'האתר נבדק בדפדפנים כרום, אדג׳, פיירפוקס וספארי, במחשב ובטלפון.</p>' +
+      'האתר נבדק בכלי הבדיקה האוטומטי axe מול כללי WCAG 2.1 ברמה AA, ובדפדפן כרום במחשב.</p>' +
       '<h3>מה הותאם באתר</h3><ul>' +
       '<li>סרגל נגישות (הכפתור בפינת המסך): הגדלת טקסט, ניגודיות גבוהה, גווני אפור, הדגשת קישורים, גופן קריא, ריווח שורות, עצירת אנימציות וסמן גדול.</li>' +
       '<li>ניווט מלא במקלדת (Tab, Shift+Tab, Enter), סימון ברור של הפריט שבפוקוס וקישור "דלג לתוכן הראשי".</li>' +
@@ -177,6 +177,13 @@
     document.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('a[href="#negishut"]'); if (a) { e.preventDefault(); openS(); } });
     if (location.hash === '#negishut') openS();
     window.nagishStatement = openS;
+    // קישור קבוע להצהרה בתחתית כל דף (התקנות: ההצהרה צריכה להיות נגישה מכל דף, לא רק מתוך הסרגל)
+    if (!document.querySelector('a[href="#negishut"]')) {
+      var ft = document.querySelector('footer'), fl = document.createElement('a');
+      fl.href = '#negishut'; fl.textContent = 'הצהרת נגישות'; fl.id = 'ngs-fl';
+      if (ft) { fl.style.cssText = 'display:inline-block;margin:8px 10px;color:inherit;text-decoration:underline'; ft.appendChild(fl); }
+      else { fl.style.cssText = 'display:block;text-align:center;margin:14px 0;color:#1556c4;text-decoration:underline;font:14px Arial,sans-serif'; document.body.appendChild(fl); }
+    }
     fixes(); apply();
     // תוכן שנבנה אחר כך (אתרים דינמיים)
     var tm = null;
