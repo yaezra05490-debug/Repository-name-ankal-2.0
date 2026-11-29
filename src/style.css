@@ -421,3 +421,13 @@ html[data-theme="light"] .side-collapse{color:#5b6a83}
 .admin-pick-go{margin-right:auto;color:var(--cyan-2);font-size:17px}
 .admin-table-wrap{max-height:52vh;overflow:auto;border:1px solid var(--line);border-radius:12px}
 .admin-table-wrap .data-table th{position:sticky;top:0;background:var(--paper);z-index:1}
+/* 29/11 — משבצות פרסומת של אתגר בחדר (ads.js ממלא אותן). משבצת ריקה לא תופסת מקום. */
+[data-etgar-ad]:empty{display:none}
+.etgar-ad-bottom{max-width:728px;margin:0 auto 6px;padding:0 18px;text-align:center;opacity:.92;overflow:hidden}
+.etgar-ad-bottom img,.etgar-ad-side img{max-width:100%;height:auto}
+.help-side{display:flex;flex-direction:column;gap:14px;min-width:0}
+.etgar-ad-side{max-width:300px;overflow:hidden;border-radius:12px}
+.help-layout:has(.etgar-ad-side:not(:empty)){grid-template-columns:300px 1fr}
+.side-legal{font-size:11px;color:#6f7f97;padding:0 13px 8px}.side-legal a{color:inherit;text-decoration:none}.side-legal a:hover{color:#dbe6f4}
+.sidebar.collapsed .side-legal{display:none}
+@media(max-width:760px){.etgar-ad-side{display:none}.etgar-ad-bottom{padding:0 10px}}

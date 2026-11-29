@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="he" dir="rtl" data-theme="dark">
+<html lang="he" dir="rtl" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -8,97 +8,201 @@
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="stylesheet" href="/style.css">
 <style>
-  /* הדף יושב על גיליון העיצוב של האתר, ומוסיף רק את מה שייחודי לו. */
-  body{background:var(--bg);color:var(--text);font-family:var(--font)}
-  .adm{max-width:1180px;margin:auto;padding:26px 22px 60px}
-  .adm-top{display:flex;align-items:center;gap:14px;margin-bottom:22px;color:#edf6ff}
-  .adm-top .logo{color:#edf6ff}
-  .adm-top .spacer{flex:1}
-  .adm-who{display:flex;align-items:center;gap:9px;font-size:12px;color:#9badc3}
-  .adm-who img{width:30px;height:30px;border-radius:9px;object-fit:cover}
-  .gate{max-width:430px;margin:14vh auto;padding:30px;background:var(--card);border-radius:var(--radius);text-align:center}
-  .gate h1{font:700 24px var(--display);margin:0 0 6px}
-  .gate p{color:var(--muted);font-size:13px;line-height:1.7;margin:0 0 20px}
-  .crumbs{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-bottom:16px;font-size:13px;color:#9badc3}
-  .crumbs button{border:0;background:transparent;color:var(--cyan);font:inherit;padding:0}
-  .panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
-  .panel h2{font:600 19px var(--display);margin:0 0 4px}
-  .panel>p{color:var(--muted);font-size:13px;margin:0 0 16px}
-  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(268px,1fr));gap:11px;align-items:start}
-  .u{display:flex;align-items:center;gap:11px;padding:13px;border:1px solid var(--line);border-right:3px solid hsl(var(--tint) 62% 55%);
-     border-radius:13px;background:var(--card);text-align:right;width:100%;transition:.15s}
-  .u:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(25,42,70,.1);border-right-color:hsl(var(--tint) 62% 48%)}
-  .u-pic{flex:none;width:40px;height:40px;border-radius:12px;object-fit:cover;display:grid;place-items:center;
-     font:700 16px var(--display);color:hsl(var(--tint) 58% 32%);background:hsl(var(--tint) 68% 92%)}
-  .u-copy{min-width:0}
-  .u-copy strong{display:block;font:600 14px var(--display);overflow-wrap:anywhere}
-  .u-copy span{display:block;font-size:11px;color:var(--muted);overflow-wrap:anywhere}
-  .u-tag{margin-right:auto;flex:none;padding:3px 8px;border-radius:999px;font-size:10px;font-weight:800;background:#ffe3e7;color:#a72f42}
-  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:11px;margin-bottom:14px}
-  .stat{padding:15px;background:var(--card);border:1px solid var(--line);border-radius:13px}
-  .stat b{display:block;font:700 23px var(--display)}
-  .stat span{font-size:11px;color:var(--muted)}
-  .tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+  /* אתר הניהול, גרסה 2 (29/11): סרגל צד כהה, תוכן בהיר בכרטיסים, וחיפוש אנשי קשר בכל המאגרים בראש הדף.
+     הגופן והכפתורים (.btn) מגיעים מגיליון העיצוב של האתר; כל השאר מוגדר כאן. */
+  :root{--a-side:#0f1a2b;--a-side-2:#16243a;--a-side-text:#9fb0c7;--a-bg:#eef2f7;--a-card:#fff;--a-text:#1b2638;--a-muted:#6b7890;
+    --a-line:#e2e8f0;--a-accent:#0d9488;--a-accent-2:#14b8a6;--a-accent-soft:#e6f7f5;--a-red:#b4233a;--a-red-soft:#fde8ec;--a-amber:#9a6406;--a-amber-soft:#fff3d6;
+    --a-radius:14px;--a-shadow:0 1px 2px rgba(16,24,40,.05),0 4px 14px rgba(16,24,40,.05)}
+  body{margin:0;background:var(--a-bg);color:var(--a-text);font-family:Assistant,Heebo,"Segoe UI",Arial,sans-serif;font-size:14px}
+  .ic{flex:none;display:block}
+  [hidden]{display:none!important}
+
+  /* ── מעטפת ── */
+  .shell{display:grid;grid-template-columns:250px minmax(0,1fr);grid-template-rows:66px 1fr;grid-template-areas:"side top" "side main";min-height:100vh}
+  .side{grid-area:side;background:var(--a-side);color:var(--a-side-text);display:flex;flex-direction:column;position:sticky;top:0;height:100vh;overflow:auto;z-index:40}
+  .side-head{height:66px;display:flex;align-items:center;gap:11px;padding:0 20px;color:#fff;font:700 18px var(--display,inherit);border-bottom:1px solid rgba(255,255,255,.06)}
+  .side-head img{width:34px;height:34px;border-radius:10px}
+  .side-head small{display:block;font:600 11px var(--font,inherit);color:var(--a-side-text);letter-spacing:.02em}
+  .side-nav{padding:14px 12px;display:flex;flex-direction:column;gap:2px}
+  .side-label{font-size:11px;font-weight:700;color:#5f7290;padding:14px 12px 6px;letter-spacing:.04em}
+  .nav-btn{display:flex;align-items:center;gap:12px;width:100%;height:42px;padding:0 12px;border:0;border-radius:10px;background:transparent;color:var(--a-side-text);font:600 14px inherit;text-align:right;cursor:pointer;transition:background .15s,color .15s}
+  .nav-btn:hover{background:rgba(255,255,255,.05);color:#e8eef7}
+  .nav-btn.active{background:var(--a-side-2);color:#fff;box-shadow:inset -3px 0 var(--a-accent-2)}
+  .nav-btn.active .ic{color:var(--a-accent-2)}
+  .nav-btn .cnt{margin-right:auto;min-width:22px;padding:1px 7px;border-radius:999px;background:rgba(255,255,255,.08);font-size:11px;text-align:center}
+  .nav-btn .cnt.warn{background:rgba(245,184,75,.16);color:#f5c76b}
+  .side-foot{margin-top:auto;padding:16px 20px;font-size:12px;border-top:1px solid rgba(255,255,255,.06);display:flex;gap:10px;flex-wrap:wrap}
+  .side-foot a{color:var(--a-side-text);text-decoration:none}.side-foot a:hover{color:#fff}
+
+  .top{grid-area:top;position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:16px;padding:0 26px;background:var(--a-card);border-bottom:1px solid var(--a-line)}
+  .top-title{min-width:150px}
+  .top-title small{display:block;font-size:11px;color:var(--a-muted)}
+  .top-title b{font:700 17px var(--display,inherit)}
+  .gsearch{flex:1;max-width:620px;margin:0 auto;display:flex;align-items:center;gap:10px;height:44px;padding:0 14px;background:#f3f6fa;border:1px solid var(--a-line);border-radius:12px;color:var(--a-muted);transition:.15s}
+  .gsearch:focus-within{background:#fff;border-color:var(--a-accent-2);box-shadow:0 0 0 3px rgba(20,184,166,.15)}
+  .gsearch input{flex:1;min-width:0;border:0;outline:0;background:transparent;color:var(--a-text);font:inherit;font-size:14.5px}
+  .gsearch kbd{font:600 11px inherit;color:var(--a-muted);border:1px solid var(--a-line);border-radius:6px;padding:1px 6px;background:#fff}
+  .who{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--a-muted);white-space:nowrap}
+  .who .av{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;background:var(--a-accent-soft);color:var(--a-accent);font-weight:800}
+  .linkish{border:0;background:transparent;color:var(--a-accent);font:600 12px inherit;padding:4px 8px;border-radius:8px;cursor:pointer}
+  .linkish:hover{background:var(--a-accent-soft)}
+  .menu-btn{display:none;border:0;background:transparent;color:var(--a-text);padding:6px;border-radius:8px;cursor:pointer}
+
+  .main{grid-area:main;min-width:0;padding:26px 28px 70px}
+  .main-in{max-width:1240px;margin:0 auto}
+
+  /* ── כותרת עמוד ── */
+  .ph{display:flex;align-items:flex-end;gap:14px;flex-wrap:wrap;margin-bottom:18px}
+  .ph h1{font:700 24px var(--display,inherit);margin:0}
+  .ph p{margin:4px 0 0;color:var(--a-muted);font-size:13px}
+  .ph .acts{margin-right:auto;display:flex;gap:8px;flex-wrap:wrap}
+  .fresh{font-size:12px;color:var(--a-muted);margin:-8px 0 14px;min-height:1.2em}
+
+  /* ── כרטיסים ── */
+  .card{background:var(--a-card);border:1px solid var(--a-line);border-radius:var(--a-radius);box-shadow:var(--a-shadow);padding:20px}
+  .card h2{font:700 16px var(--display,inherit);margin:0 0 4px;display:flex;align-items:center;gap:8px}
+  .card>p.sub{color:var(--a-muted);font-size:13px;margin:0 0 14px}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;align-items:start}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin-bottom:18px}
+  .stat{display:flex;align-items:center;gap:14px;padding:16px 18px;background:var(--a-card);border:1px solid var(--a-line);border-radius:var(--a-radius);box-shadow:var(--a-shadow)}
+  .stat .si{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:hsl(var(--h) 70% 95%);color:hsl(var(--h) 55% 38%)}
+  .stat b{display:block;font:700 22px var(--display,inherit);line-height:1.1}
+  .stat span{font-size:12px;color:var(--a-muted)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px;align-items:start}
+  .u{display:flex;align-items:center;gap:12px;padding:14px;border:1px solid var(--a-line);border-radius:12px;background:var(--a-card);text-align:right;width:100%;font:inherit;color:inherit;cursor:pointer;transition:.15s}
+  .u:hover{border-color:hsl(var(--tint) 50% 70%);box-shadow:0 8px 22px rgba(16,24,40,.08);transform:translateY(-1px)}
+  .u-pic{flex:none;width:40px;height:40px;border-radius:12px;object-fit:cover;display:grid;place-items:center;font:700 16px var(--display,inherit);color:hsl(var(--tint) 55% 32%);background:hsl(var(--tint) 65% 93%)}
+  .u-copy{min-width:0;display:flex;flex-direction:column;gap:1px}
+  .u-copy strong{font:600 14px var(--display,inherit);overflow-wrap:anywhere}
+  .u-copy span{font-size:12px;color:var(--a-muted);overflow-wrap:anywhere}
+  .u-tag{margin-right:auto;flex:none;padding:3px 9px;border-radius:999px;font-size:11px;font-weight:700;background:var(--a-red-soft);color:var(--a-red)}
+  .shortcut{display:flex;align-items:center;gap:12px;padding:14px;border:1px solid var(--a-line);border-radius:12px;background:#fafbfd;width:100%;font:inherit;color:inherit;text-align:right;cursor:pointer}
+  .shortcut:hover{border-color:var(--a-accent-2);background:#fff}
+  .shortcut .si{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;background:var(--a-accent-soft);color:var(--a-accent)}
+  .shortcut b{display:block;font-size:14px}.shortcut span{font-size:12px;color:var(--a-muted)}
+
+  /* ── טבלאות ── */
+  .tbl-wrap{overflow-x:auto;border:1px solid var(--a-line);border-radius:12px;background:#fff}
   table{width:100%;border-collapse:collapse;font-size:13px}
-  th,td{text-align:right;padding:9px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
-  td.wrap{white-space:normal;max-width:420px;overflow-wrap:anywhere}
-  th{background:var(--paper);color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.05em}
+  th,td{text-align:right;padding:10px 14px;border-bottom:1px solid var(--a-line);white-space:nowrap}
+  td.wrap{white-space:normal;max-width:440px;overflow-wrap:anywhere}
+  th{background:#f6f8fb;color:var(--a-muted);font-size:11px;font-weight:700;position:sticky;top:0}
+  tbody tr:hover td{background:#fafcfe}
   tr:last-child td{border-bottom:0}
-  .row-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}
-  .muted{color:var(--muted);font-size:12px}
-  .err{padding:13px;border-radius:11px;background:#ffe3e7;color:#a72f42;font-size:13px;margin-bottom:14px}
-  .load{padding:40px;text-align:center;color:var(--muted)}
-  .sub-h{font-size:14px;margin:22px 0 10px;color:var(--muted)}
-  /* כפתור צף "למעלה": מופיע אחרי גלילה בטבלאות ארוכות */
-  .to-top{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);z-index:60;width:46px;height:46px;border-radius:50%;border:0;background:var(--cyan-2,#10b9a7);color:#fff;font-size:22px;box-shadow:0 10px 26px rgba(2,8,23,.35);cursor:pointer;transition:.18s}
-  .to-top[hidden]{display:none}.to-top:hover{transform:translateX(-50%) translateY(-2px)}
-  .gate-mark{width:60px;height:60px;margin:0 auto 14px;border-radius:19px;display:grid;place-items:center;
-    font-size:26px;background:hsl(172 60% 45% / .15)}
-  .code-input{width:100%;padding:14px;border:2px solid var(--line);border-radius:13px;font:700 24px var(--display);
-    text-align:center;letter-spacing:.4em;background:var(--paper);color:var(--text)}
-  .code-input:focus{outline:0;border-color:var(--cyan-2);box-shadow:0 0 0 3px hsl(172 60% 45% / .16)}
-  .linkish{border:0;background:transparent;color:var(--cyan);font:inherit;font-size:11px;padding:2px 6px;
-    border-radius:7px;cursor:pointer}
-  .linkish:hover{background:hsl(172 60% 45% / .16)}
-  /* לשוניות: משתמשים, יומן, תקלות, סל. */
-  .adm-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
-  .adm-tabs button{border:1px solid var(--line);background:var(--card);color:var(--muted);font:600 13px var(--font);
-    padding:8px 15px;border-radius:11px;cursor:pointer;transition:.15s}
-  .adm-tabs button:hover{border-color:var(--cyan-2)}
-  .adm-tabs button.active{background:hsl(172 60% 45% / .14);border-color:var(--cyan-2);color:var(--cyan-2)}
-  .adm-tabs .refresh{margin-right:auto}
-  /* לשונית השרת */
-  .srv-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin:8px 0 18px}
-  .srv-card{padding:18px;border:1px solid var(--line);border-radius:14px;background:var(--card);display:grid;gap:10px;align-content:start}
-  .srv-card.current{border-color:var(--cyan-2);box-shadow:0 0 0 2px hsl(172 60% 45% / .2)}
-  .srv-card h3{margin:0;font:700 17px var(--display)}
+  tr.hit td{background:#fff8dc!important}
+  .who-cell{display:flex;flex-direction:column;line-height:1.35}.who-cell b{font-weight:600}.who-cell small{font-size:11px;color:var(--a-muted)}
+
+  /* ── כללי ── */
+  .row-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+  .muted{color:var(--a-muted);font-size:12px}
+  .err{padding:12px 14px;border-radius:11px;background:var(--a-red-soft);color:var(--a-red);font-size:13px;margin-bottom:14px}
+  .load{padding:48px;text-align:center;color:var(--a-muted)}
+  .sub-h{font:700 14px var(--display,inherit);margin:24px 0 10px;color:var(--a-text)}
+  .filter{display:flex;align-items:center;gap:8px;background:#f6f8fb;border:1px solid var(--a-line);border-radius:10px;padding:0 12px;height:40px;margin-bottom:14px;color:var(--a-muted);max-width:420px}
+  .filter input{flex:1;border:0;outline:0;background:transparent;color:var(--a-text);font:inherit}
+  .crumbs{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-bottom:14px;font-size:13px;color:var(--a-muted)}
+  .crumbs button{border:0;background:transparent;color:var(--a-accent);font:inherit;font-weight:600;padding:0;cursor:pointer}
+  .u-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:4px}.u-head h2{font:700 20px var(--display,inherit);margin:0}.u-head .spacer{flex:1}
+  .chip{display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:999px;background:var(--a-accent-soft);color:var(--a-accent);font-size:12px;font-weight:700;width:max-content}
+  .chip.warn{background:var(--a-amber-soft);color:var(--a-amber)}.chip.bad{background:var(--a-red-soft);color:var(--a-red)}
+  .toast{position:fixed;bottom:22px;left:22px;z-index:90;background:#13203a;color:#fff;font-size:13px;padding:12px 16px;border-radius:12px;border-right:3px solid var(--a-accent-2);box-shadow:0 18px 50px rgba(0,0,0,.3)}
+  .to-top{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);z-index:60;width:44px;height:44px;border-radius:50%;border:0;background:var(--a-accent);color:#fff;font-size:20px;box-shadow:0 10px 26px rgba(2,8,23,.25);cursor:pointer}
+
+  /* ── שרת ── */
+  .srv-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin:4px 0 16px}
+  .srv-card{padding:18px;border:1px solid var(--a-line);border-radius:12px;background:#fff;display:grid;gap:10px;align-content:start}
+  .srv-card.current{border-color:var(--a-accent-2);box-shadow:0 0 0 3px rgba(20,184,166,.14)}
+  .srv-card h3{margin:0;font:700 16px var(--display,inherit)}
   .srv-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:13px}
-  .srv-row .ok{color:#087455;font-weight:700}.srv-row .bad{color:#a72f42;font-weight:700}
-  .srv-card .chip{display:inline-block;padding:4px 10px;border-radius:999px;background:hsl(172 60% 45% / .14);color:var(--cyan-2);font-size:12px;font-weight:700;width:max-content}
-  .srv-config{padding:16px;border:1px dashed var(--line);border-radius:14px}
-  .srv-config h3{margin:0 0 8px;font:700 15px var(--display)}
+  .srv-row .ok{color:#087455;font-weight:700}.srv-row .bad{color:var(--a-red);font-weight:700}
+  .srv-config{padding:16px;border:1px dashed var(--a-line);border-radius:12px}
+  .srv-config h3{margin:0 0 8px;font:700 15px var(--display,inherit)}
   .srv-config ul{margin:0 0 10px;padding-right:18px;line-height:1.8;font-size:13px}
-  /* חיפוש מקומי בתוך כל מסך. */
-  .adm-search{display:flex;align-items:center;gap:8px;background:var(--paper);border:1px solid var(--line);
-    border-radius:11px;padding:0 12px;height:40px;margin-bottom:14px;color:var(--muted);max-width:420px}
-  .adm-search input{flex:1;border:0;outline:0;background:transparent;color:var(--text);font:inherit}
-  .toast{position:fixed;bottom:20px;right:20px;z-index:50;background:#162033;color:#fff;font-size:13px;
-    padding:12px 16px;border-radius:12px;border-left:3px solid var(--cyan);box-shadow:0 18px 50px rgba(0,0,0,.35)}
-  .u-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:4px}
-  .u-head .spacer{flex:1}
-  .who-cell{display:flex;flex-direction:column;line-height:1.4}
-  .who-cell b{font-weight:600}
-  .who-cell small{font-size:11px;color:var(--muted)}
+
+  /* ── חיפוש בכל המאגרים ── */
+  .s-hero{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  .s-hero .gsearch{margin:0;max-width:none;height:50px;background:#fff}
+  a.btn{text-decoration:none}
+  .grp-h .btn{white-space:nowrap}
+  .s-opts{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:12px;font-size:13px;color:var(--a-muted)}
+  .s-opts label{display:flex;align-items:center;gap:7px;cursor:pointer}
+  .s-opts input{accent-color:var(--a-accent);width:16px;height:16px}
+  .prog{height:6px;border-radius:99px;background:#e9eef5;overflow:hidden;margin-top:12px}
+  .prog i{display:block;height:100%;background:linear-gradient(90deg,var(--a-accent-2),#5eead4);transition:width .3s}
+  .s-sum{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 4px}
+  .grp{margin-top:14px;padding:0;overflow:hidden}
+  .grp-h{display:flex;align-items:center;gap:12px;padding:14px 18px;border-bottom:1px solid var(--a-line);background:#fafbfd}
+  .grp-h .si{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:hsl(var(--tint) 65% 93%);color:hsl(var(--tint) 55% 32%)}
+  .grp-h b{display:block;font-size:14px}.grp-h span{font-size:12px;color:var(--a-muted)}
+  .grp-h .acts{margin-right:auto;display:flex;gap:6px}
+  .hits{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+  .hit-c{background:#fff;padding:12px 18px;border:0;border-bottom:1px solid var(--a-line);border-left:1px solid var(--a-line);text-align:right;font:inherit;color:inherit;cursor:pointer;display:flex;flex-direction:column;gap:3px}
+  .hit-c:hover{background:#f3fbfa}
+  .hit-c strong{font-size:14px;overflow-wrap:anywhere}
+  .hit-c span{font-size:12px;color:var(--a-muted);overflow-wrap:anywhere}
+  mark{background:#fff0b3;color:inherit;border-radius:3px;padding:0 1px}
+  .grp-more{padding:10px 18px;background:#fff}
+  .grp .hits{margin-bottom:-1px}
+  .empty{padding:44px 20px;text-align:center;color:var(--a-muted)}
+  .empty .si{width:56px;height:56px;margin:0 auto 12px;border-radius:16px;display:grid;place-items:center;background:var(--a-accent-soft);color:var(--a-accent)}
+
+  /* ── פרסומות ── */
+  .ad-steps{margin:0;padding-right:20px;line-height:1.9;font-size:13.5px}
+  .ad-frame{border:1px dashed #c8d2df;border-radius:12px;padding:12px;background:#fafbfd;display:grid;gap:8px;justify-items:center;overflow:hidden}
+  .ad-frame>small{justify-self:stretch;display:flex;justify-content:space-between;color:var(--a-muted);font-size:12px}
+  .ad-frame .ad-empty{display:none;color:var(--a-muted);font-size:12px;padding:18px 8px;text-align:center}
+  .ad-frame:has([data-etgar-ad]:empty) .ad-empty{display:block}
+  [data-etgar-ad]:empty{display:none}
+  [data-etgar-ad]{max-width:100%}
+
+  /* ── שער הכניסה ── */
+  body.locked{background:radial-gradient(circle at 80% 15%,rgba(20,184,166,.18),transparent 30%),linear-gradient(150deg,#0b1422,#14233a)}
+  body.locked .shell{display:none}
+  .gate{max-width:420px;margin:14vh auto;padding:32px 30px;background:#fff;border-radius:18px;text-align:center;box-shadow:0 30px 80px rgba(0,0,0,.35)}
+  .gate h1{font:700 23px var(--display,inherit);margin:0 0 6px}
+  .gate p{color:var(--a-muted);font-size:13px;line-height:1.7;margin:0 0 20px}
+  .gate-mark{width:58px;height:58px;margin:0 auto 14px;border-radius:17px;display:grid;place-items:center;background:var(--a-accent-soft);color:var(--a-accent)}
+  .code-input{width:100%;box-sizing:border-box;padding:14px;border:2px solid var(--a-line);border-radius:12px;font:700 24px var(--display,inherit);text-align:center;letter-spacing:.4em;background:#f6f8fb;color:var(--a-text)}
+  .code-input:focus{outline:0;border-color:var(--a-accent-2);box-shadow:0 0 0 3px rgba(20,184,166,.16)}
+
+  .shade{display:none}
+  @media (max-width:900px){
+    .shell{grid-template-columns:1fr;grid-template-rows:auto 1fr;grid-template-areas:"top" "main"}
+    .side{position:fixed;top:0;right:0;bottom:0;width:260px;transform:translateX(105%);transition:transform .22s}
+    body.nav-open .side{transform:none}
+    body.nav-open .shade{display:block;position:fixed;inset:0;background:rgba(2,8,23,.45);z-index:35}
+    .menu-btn{display:block}
+    .top{flex-wrap:wrap;padding:10px 14px;gap:10px}
+    .top-title{min-width:0;flex:1}
+    .top .gsearch{order:5;flex-basis:100%;max-width:none}
+    .gsearch kbd{display:none}
+    .s-hero .gsearch{flex:1 1 200px}
+    .who span.nm{display:none}
+    .main{padding:18px 14px 70px}
+    .ph h1{font-size:21px}
+  }
 </style>
 </head>
-<body>
-<div class="adm">
-  <header class="adm-top">
-    <span class="logo"><img src="/logo.png" alt="" width="32" height="32" style="border-radius:9px"><span>אנק״ל · ניהול</span></span>
-    <span class="spacer"></span>
-    <span class="adm-who" id="who"></span>
+<body class="locked">
+<div id="gate-root"></div>
+<div class="shell" id="shell">
+  <aside class="side" id="side" aria-label="תפריט הניהול">
+    <div class="side-head"><img src="/logo.png" alt="" width="34" height="34"><span>אנק״ל<small>ניהול מערכת</small></span></div>
+    <nav class="side-nav" id="side-nav"></nav>
+    <div class="side-foot"><a href="/privacy.html" target="_blank" rel="noopener">מדיניות פרטיות</a><a href="/terms.html" target="_blank" rel="noopener">תנאי שימוש</a></div>
+  </aside>
+  <div class="shade" id="shade"></div>
+  <header class="top">
+    <button class="menu-btn" id="menu-btn" aria-label="פתיחת התפריט"></button>
+    <div class="top-title"><small id="top-kicker">ניהול</small><b id="top-title">סקירה</b></div>
+    <form class="gsearch" id="gsearch" role="search" autocomplete="off">
+      <span id="gsearch-ic"></span>
+      <input id="gq" type="search" placeholder="חיפוש איש קשר בכל המאגרים — שם, טלפון, מייל או הערה" aria-label="חיפוש איש קשר בכל המאגרים">
+      <kbd>/</kbd>
+    </form>
+    <div class="who" id="who"></div>
   </header>
-  <main id="view"><div class="load">טוען…</div></main>
+  <main class="main"><div class="main-in" id="view"><div class="load">טוען…</div></div></main>
 </div>
 
 <script src="/config.js"></script>
@@ -109,15 +213,44 @@
   "use strict";
   const CFG = window.ANKAL_CONFIG || {};
   const view = document.getElementById("view");
+  const gateRoot = document.getElementById("gate-root");
   const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const FIELDS = ["name", "mobile", "home", "work", "fax", "email", "note"];
+  const PHONE_FIELDS = ["mobile", "home", "work", "fax"];
   const LABELS = { name: "שם", mobile: "נייד", home: "בית", work: "עבודה", fax: "פקס", email: "מייל", note: "הערה" };
+
+  /* אייקונים: קווים פשוטים במקום אימוג'י, כדי שהמסך ייראה נקי ואחיד */
+  const ICONS = {
+    overview: '<path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/>',
+    search: '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
+    users: '<circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-7 7-7s7 3 7 7"/><path d="M16 4a4 4 0 0 1 0 8M22 21c0-3-2-5.5-5-6.5"/>',
+    logs: '<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>',
+    errors: '<path d="M12 3 2 21h20L12 3z"/><path d="M12 10v5M12 18h.01"/>',
+    trash: '<path d="M3 6h18M8 6V4h8v2M6 6l1 15h10l1-15"/>',
+    server: '<rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01"/>',
+    ads: '<path d="M3 11v2a1 1 0 0 0 1 1h3l5 4V6L7 10H4a1 1 0 0 0-1 1z"/><path d="M16 9a3 3 0 0 1 0 6M19 6a7 7 0 0 1 0 12"/>',
+    refresh: '<path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/>',
+    menu: '<path d="M3 6h18M3 12h18M3 18h18"/>',
+    lock: '<rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>',
+    list: '<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/>',
+    phone: '<path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/>',
+    download: '<path d="M12 3v12M7 10l5 5 5-5M4 21h16"/>',
+    ext: '<path d="M14 3h7v7M21 3l-9 9M19 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h5"/>',
+    db: '<ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/>',
+    hdd: '<path d="M2 12h20M5.5 5h13L22 12v6a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-6z"/><path d="M6 16h.01M10 16h.01"/>'
+  };
+  const ic = (k, s = 18) => `<svg class="ic" width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[k] || ""}</svg>`;
+
+  /* הלשוניות בסרגל הצד. users/logs/errors/trash נטענים מ-adminOverview; overview משתמש בנתוני users. */
   const TABS = [
-    { key: "users", label: "משתמשים" },
-    { key: "logs", label: "יומן פעולות" },
-    { key: "errors", label: "תקלות" },
-    { key: "trash", label: "סל מחזור" },
-    { key: "server", label: "⚙ שרת" }
+    { key: "overview", label: "סקירה", icon: "overview", group: "ראשי" },
+    { key: "search", label: "חיפוש בכל המאגרים", icon: "search", group: "ראשי" },
+    { key: "users", label: "משתמשים", icon: "users", group: "ניהול" },
+    { key: "logs", label: "יומן פעולות", icon: "logs", group: "ניהול" },
+    { key: "errors", label: "תקלות", icon: "errors", group: "ניהול" },
+    { key: "trash", label: "סל מחזור", icon: "trash", group: "ניהול" },
+    { key: "server", label: "שרת", icon: "server", group: "מערכת" },
+    { key: "ads", label: "פרסומות", icon: "ads", group: "מערכת" }
   ];
   /* היומן שומר קודי פעולה טכניים; כאן הם מתורגמים למשפט עברי שאומר מה קרה. */
   const ACTION_HE = {
@@ -131,7 +264,7 @@
 
   let token = "";
   let me = null;
-  const state = { tab: "users", stats: {}, items: [], total: 0, users: [], user: null, lists: [], list: null, q: "" };
+  const state = { tab: "overview", stats: {}, items: [], total: 0, users: [], user: null, lists: [], list: null, q: "", gq: "" };
 
   function fmtDate(v) {
     if (!v) return "—";
@@ -145,15 +278,12 @@
   }
 
   /* ── קוד כניסה ──
-     שער נוח שמונע כניסה מקרית של מי שנתקל בכתובת. הוא אינו הגנה של ממש:
-     הדף רץ בדפדפן, וכל מי שיפתח את קוד המקור יראה את קוד ברירת המחדל.
-     ההגנה האמיתית היא בדיקת ADMIN_EMAIL בשרת, שרצה על כל בקשה בנפרד.
-     קוד שהוחלף נשמר בדפדפן הזה בלבד — החלפה במחשב אחד לא משפיעה על אחר. */
+     שער נוח שמונע כניסה מקרית של מי שנתקל בכתובת. הוא אינו הגנה של ממש;
+     ההגנה האמיתית היא בדיקת הקוד (ADMIN_CODE) והמנהל בשרת, על כל בקשה בנפרד. */
   /* הקוד נשלח עם כל בקשה ונבדק בשרת (ADMIN_CODE); הדף עצמו לא מכיר אותו. נשמר לסשן הדפדפן בלבד. */
   let code = sessionStorage.getItem("yaezra.code") || "";
 
-  /* צבע יציב לכל שם — אותה שיטה כמו באפליקציה, כדי ששני המסכים יראו כמו
-     מערכת אחת ולא כמו שני מוצרים. */
+  /* צבע יציב לכל שם — אותה שיטה כמו באפליקציה. */
   function hue(name) {
     let h = 0;
     for (const ch of String(name)) h = (h * 31 + ch.codePointAt(0)) % 360;
@@ -174,10 +304,13 @@
 
   /* ───────── כניסה ───────── */
 
+  function lock(on) { document.body.classList.toggle("locked", on); if (on) view.innerHTML = ""; else gateRoot.innerHTML = ""; }
+
   /* הכניסה: קוד הניהול בלבד. הוא נבדק בשרת עם הבקשה הראשונה (adminOverview), ובלי קוד נכון אין נתונים. */
   function renderCodeGate(message) {
-    view.innerHTML = `<div class="gate">
-      <div class="gate-mark">🔒</div>
+    lock(true);
+    gateRoot.innerHTML = `<div class="gate">
+      <div class="gate-mark">${ic("lock", 26)}</div>
       <h1>ניהול מערכת</h1>
       <p>הזינו את קוד הכניסה כדי להמשיך.</p>
       ${message ? `<div class="err">${esc(message)}</div>` : ""}
@@ -200,14 +333,15 @@
 
   /* הבקשה הראשונה היא גם הבדיקה: אם השרת מחזיר נתונים, הקוד נכון. */
   async function signInWithCode() {
-    view.innerHTML = `<div class="load">בודק את הקוד…</div>`;
+    gateRoot.innerHTML = `<div class="gate"><div class="load">בודק את הקוד…</div></div>`;
     try {
       const data = await api("adminOverview", { tab: "users", limit: 500 });
       sessionStorage.setItem("yaezra.code", code);
       me = { name: "מנהל" };
-      document.getElementById("who").innerHTML = `<span>מנהל</span><button class="linkish" id="sign-out">יציאה</button>`;
-      document.getElementById("sign-out").onclick = () => { code = ""; sessionStorage.removeItem("yaezra.code"); renderCodeGate(""); };
-      state.tab = "users"; cacheWrite("users", data); applyTabData("users", data); renderTab(); setFreshness(`עודכן ${fmtDate(new Date().toISOString())}`);
+      lock(false);
+      document.getElementById("who").innerHTML = `<span class="av">מ</span><span class="nm">מנהל</span><button class="linkish" id="sign-out">יציאה</button>`;
+      document.getElementById("sign-out").onclick = () => { code = ""; sessionStorage.removeItem("yaezra.code"); IDX.entries.clear(); IDX.qualix.clear(); renderCodeGate(""); };
+      state.tab = "overview"; cacheWrite("users", data); applyTabData("users", data); renderNav(); renderTab(); setFreshness(`עודכן ${fmtDate(new Date().toISOString())}`);
       if (statsNeeded(data)) { setFreshness("מחשב סטטיסטיקה ברקע…"); refreshStats(); }
     } catch (error) {
       code = ""; sessionStorage.removeItem("yaezra.code");
@@ -215,30 +349,51 @@
     }
   }
 
-  /* ───────── מעטפת: סטטיסטיקות + לשוניות ───────── */
+  /* ───────── מעטפת: סרגל צד, כותרת וסטטיסטיקות ───────── */
+
+  function renderNav() {
+    const nav = document.getElementById("side-nav");
+    let html = "", group = "";
+    const errCount = (cacheRead("errors") || {}).data?.total;
+    for (const t of TABS) {
+      if (t.group !== group) { group = t.group; html += `<div class="side-label">${esc(group)}</div>`; }
+      const cnt = t.key === "users" && state.users.length ? `<span class="cnt">${state.users.length}</span>` :
+        t.key === "errors" && errCount ? `<span class="cnt warn">${errCount}</span>` : "";
+      html += `<button class="nav-btn ${navKey() === t.key ? "active" : ""}" data-tab="${t.key}">${ic(t.icon)}<span>${esc(t.label)}</span>${cnt}</button>`;
+    }
+    nav.innerHTML = html;
+    nav.querySelectorAll("[data-tab]").forEach((el) => el.onclick = () => {
+      document.body.classList.remove("nav-open");
+      state.q = ""; if (el.dataset.tab !== state.tab) state.limit = 0; openTab(el.dataset.tab);
+    });
+    const meta = TABS.find((t) => t.key === navKey()) || TABS[0];
+    document.getElementById("top-kicker").textContent = meta.group;
+    document.getElementById("top-title").textContent = meta.label;
+  }
+  /* בתוך מסכי משנה (רשימות של משתמש, רשימה, גיבוי) הסרגל מסמן את "משתמשים" או את "חיפוש" אם הגענו משם */
+  function navKey() { return state.user ? (state.from === "search" ? "search" : "users") : state.tab; }
 
   function statsHtml() {
     const s = state.stats || {};
     // בזמן שהסטטיסטיקה מחושבת ברקע מוצג "מחשב…" ולא קו ריק
-    const v = (x) => x ?? (s.pending ? `<small class="muted" title="מחשב ברקע">מחשב…</small>` : "—");
+    const v = (x) => x != null ? (typeof x === "number" ? x.toLocaleString("he") : esc(x)) : (s.pending ? `<small class="muted" title="מחשב ברקע">מחשב…</small>` : "—");
+    const card = (h, icon, val, label, ltr) => `<div class="stat" style="--h:${h}"><span class="si">${ic(icon, 20)}</span><div><b ${ltr ? 'dir="ltr"' : ""}>${val}</b><span>${label}</span></div></div>`;
     return `<div class="stats">
-      <div class="stat"><b>${s.users ?? "—"}</b><span>משתמשים</span></div>
-      <div class="stat"><b>${v(s.lists)}</b><span>רשימות</span></div>
-      <div class="stat"><b>${v(s.contacts)}</b><span>אנשי קשר</span></div>
-      <div class="stat"><b dir="ltr">${s.storage != null ? esc(s.storage) : v(undefined)}</b><span>נפח אחסון</span></div>
+      ${card(172, "users", s.users ?? "—", "משתמשים")}
+      ${card(222, "list", v(s.lists), "רשימות")}
+      ${card(262, "phone", v(s.contacts), "אנשי קשר")}
+      ${card(32, "hdd", v(s.storage), "נפח אחסון", true)}
     </div>`;
   }
-  function tabsHtml() {
-    return `<div class="adm-tabs">
-      ${TABS.map((t) => `<button data-tab="${t.key}" class="${state.tab === t.key ? "active" : ""}">${t.label}</button>`).join("")}
-      <button class="refresh" data-tab="${esc(state.tab)}" title="טעינה מחדש">⟳ רענון</button>
-    </div>`;
+  function pageHead(title, sub, actions = "") {
+    return `<div class="ph"><div><h1>${esc(title)}</h1>${sub ? `<p id="tab-hint">${sub}</p>` : '<p id="tab-hint"></p>'}</div><div class="acts">${actions}</div></div>
+      <p id="tab-fresh" class="fresh"></p>`;
   }
-  function searchHtml(placeholder) {
-    return `<div class="adm-search"><span>⌕</span><input id="adm-q" type="search" placeholder="${esc(placeholder)}" value="${esc(state.q)}"></div>`;
-  }
+  const refreshBtn = () => `<button class="btn btn-quiet" data-refresh>${ic("refresh", 16)} רענון</button>`;
   function bindShell() {
-    view.querySelectorAll("[data-tab]").forEach((el) => el.onclick = () => { state.q = ""; if (el.dataset.tab !== state.tab) state.limit = 0; openTab(el.dataset.tab); });
+    view.querySelectorAll("[data-refresh]").forEach((el) => el.onclick = () => openTab(state.tab));
+    view.querySelectorAll("[data-go-tab]").forEach((el) => el.onclick = () => openTab(el.dataset.goTab));
+    view.querySelectorAll("[data-sub]").forEach((el) => el.onclick = () => openLists(el.dataset.sub));
     const q = document.getElementById("adm-q");
     if (q) q.oninput = () => { state.q = q.value; renderTabContent(); };
   }
@@ -253,12 +408,13 @@
     catch (error) { return { ok: false, ms: Date.now() - started, message: error.message }; }
   }
   async function renderServerTab() {
-    view.innerHTML = `${statsHtml()}${tabsHtml()}<div class="panel"><h2>השרת</h2><p id="tab-hint">בודק את שני השרתים…</p><div id="tab-content"><div class="load">טוען…</div></div></div>`;
+    view.innerHTML = `${pageHead("שרת", "בודק את שני השרתים…", refreshBtn())}<div class="card"><div id="tab-content"><div class="load">טוען…</div></div></div>`;
     bindShell();
     const box = document.getElementById("tab-content"), hint = document.getElementById("tab-hint");
     let info = null, infoError = "";
     try { info = await api("adminServerMode", {}); } catch (error) { infoError = error.message; }
     const [script, netlify] = await Promise.all([pingServer("script"), pingServer("netlify")]);
+    if (state.tab !== "server" || !document.body.contains(box)) return;
     const mode = info ? info.mode : "script";
     const row = (label, ok, ms, message) => `<div class="srv-row"><b>${esc(label)}</b><span class="${ok ? "ok" : "bad"}">${ok ? "פעיל" : "לא זמין"}</span><span class="muted" dir="ltr">${ms} ms</span>${message ? `<small class="muted">${esc(message)}</small>` : ""}</div>`;
     hint.textContent = infoError ? "לא הצלחנו לקרוא את מצב השרת מהגיליון." : `הבקשות של כל המשתמשים עוברות כרגע דרך ${SERVER_HE[mode] || mode}.`;
@@ -272,8 +428,8 @@
           <li>${info.serviceAccount ? "✓" : "✗"} מפתח חשבון שירות (GOOGLE_SA_JSON)${info.serviceAccountEmail ? ` — <span dir="ltr">${esc(info.serviceAccountEmail)}</span>` : ""}</li>
           <li>${info.adminEmail ? "✓" : "✗"} מייל המנהל (ADMIN_EMAIL)</li>
           <li>גיליון: <span dir="ltr">${esc(info.sheetId)}</span>${info.rootFolderId ? ` · תיקייה: <span dir="ltr">${esc(info.rootFolderId)}</span>` : " · התיקייה ANKAL_DATA מאותרת לפי שם"}</li>
-          ${info.envMode ? `<li>⚠ ANKAL_SERVER_MODE=${esc(info.envMode)} במשתני הסביבה גובר על הבחירה כאן</li>` : ""}
-          ${info.disabled ? "<li>⚠ SERVER_DISABLED=1 — השרת בנטליפי כבוי ממשתני הסביבה</li>" : ""}
+          ${info.envMode ? `<li>ANKAL_SERVER_MODE=${esc(info.envMode)} במשתני הסביבה גובר על הבחירה כאן</li>` : ""}
+          ${info.disabled ? "<li>SERVER_DISABLED=1 — השרת בנטליפי כבוי ממשתני הסביבה</li>" : ""}
         </ul>
         <p class="muted">כדי שנטליפי יגיע לנתונים: שתפו את הגיליון ואת תיקיית ANKAL_DATA ב-Drive עם כתובת חשבון השירות (הרשאת עריכה). הפרטים במדריך ההקמה, סעיף 11.</p></div>` : `<div class="err">${esc(infoError)}</div>`}`;
     box.querySelectorAll("[data-mode]").forEach((el) => el.onclick = async () => {
@@ -286,7 +442,7 @@
   }
 
   /* מטמון בדפדפן: לשונית שכבר נטענה מוצגת מיד מהעותק האחרון, והשרת (שלוקח כמה שניות) מרענן
-     כשהוא עונה. בלי זה כל חזרה ללשונית הציגה "טוען…" על מסך ריק. */
+     כשהוא עונה. בלי זה כל חזרה ללשונית הציגה "טוען…" על מסך ריק. אנשי הקשר עצמם לא נשמרים כאן. */
   const CACHE_KEY = "yaezra.cache";
   function cacheRead(tab) { try { return JSON.parse(localStorage.getItem(CACHE_KEY) || "{}")[tab] || null; } catch (_) { return null; } }
   function cacheWrite(tab, data) { try { const all = JSON.parse(localStorage.getItem(CACHE_KEY) || "{}"); all[tab] = { at: new Date().toISOString(), data }; localStorage.setItem(CACHE_KEY, JSON.stringify(all)); } catch (_) { } }
@@ -311,7 +467,7 @@
         for (const u of state.users || []) { const mine = (s.perUser || {})[safe(u.sub)]; if (mine) Object.assign(u, { lists: mine.lists || 0, contacts: mine.contacts || 0, backups: mine.backups || 0, storage: fmtBytes(mine.bytes || 0) }); }
         if (state.users) cacheWrite("users", { stats: state.stats, items: state.users, total: state.users.length });
         const statsEl = view.querySelector(".stats"); if (statsEl) statsEl.outerHTML = statsHtml();
-        if (state.tab === "users" && document.getElementById("tab-content")) renderTabContent();
+        if (["users", "overview"].includes(state.tab) && document.getElementById("tab-content")) renderTabContent();
         setFreshness(`עודכן ${fmtDate(new Date().toISOString())}`);
       } catch (_) { setFreshness("הסטטיסטיקה לא התקבלה — המספרים למעלה עשויים להיות חסרים"); }
       finally { statsInFlight = null; }
@@ -319,35 +475,41 @@
     return statsInFlight;
   }
   function statsNeeded(data) { return Boolean(data.stats?.pending) || (data.items || []).some((i) => i.sub && i.lists == null); }
-  async function openTab(tab) {
-    state.tab = tab; state.user = null; state.list = null;
-    if (tab === "server") { view.innerHTML = `<div class="load">טוען…</div>`; return renderServerTab(); }
+  async function openTab(key) {
+    state.tab = key; state.user = null; state.list = null; state.from = "";
+    renderNav(); window.scrollTo(0, 0);
+    if (key === "server") { view.innerHTML = `<div class="load">טוען…</div>`; return renderServerTab(); }
+    if (key === "search") return renderSearch();
+    if (key === "ads") return renderAds();
+    // הסקירה בנויה על נתוני המשתמשים, ולכן נטענת מאותה לשונית בשרת
+    const tab = key === "overview" ? "users" : key;
     const cached = cacheRead(tab);
     if (cached) { applyTabData(tab, cached.data); renderTab(); setFreshness(`מוצגים נתונים מ-${fmtDate(cached.at)} · מעדכן מהשרת…`); }
     else view.innerHTML = `<div class="load">טוען מהשרת…</div>`;
     try {
       const data = await api("adminOverview", { tab, limit: state.limit || 500 });
-      if (state.tab !== tab) return; // עברו ללשונית אחרת בזמן ההמתנה
-      cacheWrite(tab, data); applyTabData(tab, data); renderTab(); setFreshness(`עודכן ${fmtDate(new Date().toISOString())}`);
+      if (state.tab !== key || state.user) return; // עברו ללשונית אחרת בזמן ההמתנה
+      cacheWrite(tab, data); applyTabData(tab, data); renderNav(); renderTab(); setFreshness(`עודכן ${fmtDate(new Date().toISOString())}`);
       if (statsNeeded(data)) { setFreshness("מחשב סטטיסטיקה ברקע…"); refreshStats(); }
     } catch (error) {
-      if (state.tab !== tab) return;
+      if (state.tab !== key) return;
       if (cached) setFreshness(`השרת לא ענה (${error.message}) — מוצגים הנתונים מ-${fmtDate(cached.at)}`);
-      else view.innerHTML = `<div class="panel"><div class="err">${esc(error.message)}</div>
+      else view.innerHTML = `<div class="card"><div class="err">${esc(error.message)}</div>
         <button class="btn btn-secondary" onclick="location.reload()">נסה שוב</button></div>`;
     }
   }
 
   function renderTab() {
     const meta = TABS.find((t) => t.key === state.tab) || TABS[0];
-    view.innerHTML = `${statsHtml()}${tabsHtml()}
-      <div class="panel">
-        <h2>${esc(meta.label)}</h2>
-        <p id="tab-fresh" class="muted" style="font-size:11px;margin:-4px 0 8px"></p>
-        <p id="tab-hint"></p>
-        ${searchHtml(state.tab === "users" ? "חיפוש לפי שם או מייל…" : "סינון…")}
-        <div id="tab-content"></div>
-      </div>`;
+    if (state.tab === "overview") {
+      view.innerHTML = `${pageHead("סקירה", "תמונת מצב של המערכת, ומכאן לכל מקום.", refreshBtn())}${statsHtml()}<div id="tab-content"></div>`;
+    } else {
+      view.innerHTML = `${pageHead(meta.label, "", refreshBtn())}${state.tab === "users" ? statsHtml() : ""}
+        <div class="card">
+          <div class="filter">${ic("search", 16)}<input id="adm-q" type="search" placeholder="${state.tab === "users" ? "סינון לפי שם או מייל…" : "סינון…"}" value="${esc(state.q)}"></div>
+          <div id="tab-content"></div>
+        </div>`;
+    }
     bindShell();
     renderTabContent();
   }
@@ -358,16 +520,51 @@
     return state.items.filter((item) => Object.values(item).some((v) => String(v ?? "").toLowerCase().includes(q)));
   }
 
+  function renderOverview(box) {
+    const users = state.users || [];
+    const recent = users.slice().sort((a, b) => String(b.lastSeen || "").localeCompare(String(a.lastSeen || ""))).slice(0, 6);
+    const blocked = users.filter((u) => u.blocked).length;
+    const errTotal = (cacheRead("errors") || {}).data?.total;
+    const shortcut = (tab, icon, title, sub) => `<button class="shortcut" data-go-tab="${tab}"><span class="si">${ic(icon, 18)}</span><span><b>${esc(title)}</b><span>${sub}</span></span></button>`;
+    box.innerHTML = `<div class="cards">
+      <div class="card" style="grid-column:1/-1">
+        <h2>${ic("search")} חיפוש איש קשר בכל המאגרים</h2>
+        <p class="sub">כל הרשימות של כל המשתמשים, ולפי בחירה גם ספרי הטלפונים שבגיבויי קיוליקס בשרת. אפשר לחפש לפי שם, מספר (גם עם 972 או מקפים), מייל או הערה.</p>
+        <form class="s-hero" id="ov-search"><label class="gsearch">${ic("search")}<input id="ov-q" type="search" placeholder="לדוגמה: כהן, 0501234567 או @gmail" aria-label="חיפוש בכל המאגרים"></label><button class="btn btn-primary" type="submit">חיפוש</button></form>
+      </div>
+      <div class="card">
+        <h2>${ic("users")} פעילים לאחרונה</h2>
+        <p class="sub">${users.length} משתמשים${blocked ? ` · ${blocked} חסומים` : ""}</p>
+        <div class="grid" style="grid-template-columns:1fr">${recent.map(userCard).join("") || '<p class="muted">אין משתמשים עדיין.</p>'}</div>
+        <div class="row-actions"><button class="btn btn-secondary" data-go-tab="users">לכל המשתמשים ←</button></div>
+      </div>
+      <div class="card">
+        <h2>${ic("overview")} קיצורי דרך</h2>
+        <p class="sub">כל אזורי הניהול.</p>
+        <div style="display:grid;gap:10px">
+          ${shortcut("logs", "logs", "יומן פעולות", "מי עשה מה ומתי")}
+          ${shortcut("errors", "errors", "תקלות", errTotal != null ? `${errTotal} תקלות רשומות` : "תקלות שדווחו מהמכשירים ומהשרת")}
+          ${shortcut("trash", "trash", "סל מחזור", "חשבונות שנמחקו ב-30 הימים האחרונים")}
+          ${shortcut("server", "server", "שרת", "Google Apps Script או Netlify")}
+          ${shortcut("ads", "ads", "פרסומות", "המשבצות של אנק״ל באתר")}
+        </div>
+      </div>
+    </div>`;
+    bindShell();
+    document.getElementById("ov-search").onsubmit = (e) => { e.preventDefault(); goSearch(document.getElementById("ov-q").value); };
+  }
+
   function renderTabContent() {
     const box = document.getElementById("tab-content");
     const hint = document.getElementById("tab-hint");
     if (!box) return;
+    if (state.tab === "overview") return renderOverview(box);
     const items = filteredItems();
     const shown = state.items.length;
     const all = state.total ?? shown;
     const scope = shown >= all ? `כל ${all} הרשומות` : `${shown} מתוך ${all}`;
     if (hint) hint.textContent = state.q ? `${items.length} תוצאות מתוך ${shown}` :
-      state.tab === "users" ? "לחצו על משתמש כדי לראות את הרשימות שלו." :
+      state.tab === "users" ? "לחצו על משתמש כדי לראות את הרשימות ואת גיבויי קיוליקס שלו." :
       state.tab === "logs" ? `${scope} — מהפעולה החדשה לישנה.` :
       state.tab === "errors" ? `${scope} — תקלות שדווחו מהמכשירים ומהשרת.` :
       "חשבונות שנמחקו — יימחקו סופית אחרי 30 יום. כניסה מחודשת של המשתמש מבטלת את המחיקה.";
@@ -388,7 +585,6 @@
       if (key === "at" || key === "deletedAt") return esc(fmtDate(value));
       if (key === "action") return esc(ACTION_HE[value] || value || "—");
       if (key === "device") return esc(DEVICE_HE[value] || value || "—");
-      // שם המשתמש הוא הזיהוי; המייל מתחתיו בקטן ומיושר LTR כדי שה-@ לא יתהפך.
       if (key === "who") {
         const name = String(item.name || "").trim();
         const mail = String(item.email || "").trim();
@@ -402,7 +598,7 @@
         <thead><tr>${columns.map(([, label]) => `<th>${esc(label)}</th>`).join("")}</tr></thead>
         <tbody>${items.map((item) => `<tr>${columns.map(([key]) =>
           `<td class="${key === "message" ? "wrap" : ""}">${cellHtml(key, item)}</td>`).join("")}</tr>`).join("")}</tbody>
-      </table></div>${all > shown ? `<p style="margin-top:12px"><button class="btn btn-secondary" id="load-all">טען את כל ההיסטוריה (${all} רשומות)</button></p>` : ""}` : '<p class="muted">אין פריטים להצגה.</p>';
+      </table></div>${all > shown ? `<p style="margin-top:12px"><button class="btn btn-secondary" id="load-all">טען את כל ההיסטוריה (${all} רשומות)</button></p>` : ""}` : '<div class="empty">אין פריטים להצגה.</div>';
     // היומן נטען ב-500 שורות כדי שהלשונית תחזור מיד; "כל ההיסטוריה" מבקש הכול (עד 50,000)
     const loadAll = document.getElementById("load-all"); if (loadAll) loadAll.onclick = () => { state.limit = 50000; openTab(state.tab); };
   }
@@ -414,35 +610,264 @@
       : `<span class="u-pic">${esc(initial(name))}</span>`;
     return `<button class="u" style="--tint:${hue(name)}" data-sub="${esc(user.sub)}">
       ${pic}
-      <span class="u-copy"><strong>${esc(name)}</strong><span dir="ltr">${esc(user.email || "")}</span>
+      <span class="u-copy"><strong>${esc(name)}</strong><span dir="ltr" style="text-align:right">${esc(user.email || "")}</span>
         <span>נראה לאחרונה: ${esc(fmtDate(user.lastSeen))}</span>
         ${user.lists != null ? `<span class="u-counts">${user.lists} רשימות · ${(user.contacts || 0).toLocaleString("he")} אנשי קשר · ${user.backups || 0} גיבויי קיוליקס · ${esc(user.storage || "")}</span>` : ""}</span>
       ${user.blocked ? '<span class="u-tag">חסום</span>' : ""}
     </button>`;
   }
 
+  /* ───────── חיפוש בכל המאגרים ─────────
+     "מאגר" כאן הוא כל רשימת אנשי קשר של כל משתמש (קובץ list_ ב-Drive), ולפי בחירה גם ספר הטלפונים
+     (phonebook.ib) שבגיבוי הקיוליקס האחרון של כל משתמש בשרת. אין בשרת פעולת חיפוש, ולכן הדף אוסף את
+     המאגרים בעצמו באותן פעולות שכבר קיימות (adminUserLists, adminQualixGet), ארבעה משתמשים במקביל,
+     ומחפש בזיכרון. האינדקס נשמר רק בזיכרון הלשונית (לא בדפדפן) ונבנה מחדש ב"רענון המאגרים". */
+  const IDX = { entries: new Map(), qualix: new Map(), building: null, qbuilding: null, done: 0, total: 0, qdone: 0, qtotal: 0, at: null, errors: 0 };
+  const QX_KEY = "yaezra.searchQualix";
+  const wantQualix = () => localStorage.getItem(QX_KEY) === "1";
+  const digitsOf = (v) => String(v || "").replace(/\D/g, "");
+  const normPhone = (d) => (d.startsWith("972") ? "0" + d.slice(3) : d);
+  function makeMatcher(raw) {
+    const q = String(raw || "").trim().toLowerCase();
+    if (!q) return null;
+    const qd = normPhone(digitsOf(q));
+    const phoneMode = qd.length >= 3 && /^[\d\s\-+().]+$/.test(q);
+    const tokens = q.split(/\s+/).filter(Boolean);
+    return (c) => {
+      if (phoneMode) return PHONE_FIELDS.some((f) => normPhone(digitsOf(c[f])).includes(qd));
+      const hay = FIELDS.map((f) => String(c[f] || "")).join("\n").toLowerCase();
+      return tokens.every((t) => hay.includes(t));
+    };
+  }
+  function hl(value, raw) {
+    const text = esc(value);
+    const q = String(raw || "").trim();
+    if (!q || /^[\d\s\-+().]+$/.test(q)) return text;
+    let out = text;
+    for (const t of q.split(/\s+/).filter(Boolean).map(esc)) {
+      const re = new RegExp(t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "gi");
+      out = out.replace(re, (m) => `<mark>${m}</mark>`);
+    }
+    return out;
+  }
+  async function pool(items, size, fn) {
+    let i = 0;
+    await Promise.all(Array.from({ length: Math.min(size, items.length) }, async () => { while (i < items.length) { const item = items[i++]; await fn(item); } }));
+  }
+  async function ensureUsers() {
+    if (state.users.length) return state.users;
+    const cached = cacheRead("users");
+    if (cached) state.users = cached.data.items || [];
+    if (!state.users.length) { const data = await api("adminOverview", { tab: "users", limit: 500 }); cacheWrite("users", data); state.users = data.items || []; }
+    return state.users;
+  }
+  function buildIndex(force) {
+    if (IDX.building) return IDX.building;
+    if (!force && IDX.at) return Promise.resolve();
+    IDX.building = (async () => {
+      const users = await ensureUsers();
+      if (force) IDX.entries.clear();
+      const todo = users.filter((u) => u.sub && !IDX.entries.has(String(u.sub)));
+      IDX.total = users.length; IDX.done = users.length - todo.length; IDX.errors = 0; searchRefresh();
+      await pool(todo, 4, async (u) => {
+        try { const data = await api("adminUserLists", { sub: u.sub }); IDX.entries.set(String(u.sub), { user: u, lists: data.lists || [], backups: data.backups || [] }); }
+        catch (_) { IDX.errors++; }
+        IDX.done++; searchRefresh();
+      });
+      IDX.at = new Date().toISOString();
+    })().finally(() => { IDX.building = null; searchRefresh(); if (wantQualix()) buildQualix(force); });
+    return IDX.building;
+  }
+  /* ספר הטלפונים מהגיבוי האחרון של כל משתמש — רק אחרי שהרשימות נאספו (שם מופיעה רשימת הגיבויים) */
+  function buildQualix(force) {
+    if (IDX.qbuilding || !window.ANKAL_QUALIX) return IDX.qbuilding;
+    IDX.qbuilding = (async () => {
+      if (force) IDX.qualix.clear();
+      const todo = [...IDX.entries.values()].map((e) => ({ e, b: (e.backups || []).find((b) => (b.names || []).includes("phonebook.ib")) }))
+        .filter((x) => x.b && !IDX.qualix.has(String(x.e.user.sub)));
+      IDX.qtotal = todo.length + IDX.qualix.size; IDX.qdone = IDX.qualix.size; searchRefresh();
+      await pool(todo, 3, async ({ e, b }) => {
+        try { const pb = window.ANKAL_QUALIX.parsePhonebook(await fetchBackupFile(e.user.sub, b.folder, "phonebook.ib")); IDX.qualix.set(String(e.user.sub), { user: e.user, folder: b.folder, contacts: pb.contacts.map((c) => { const o = {}; FIELDS.forEach((f) => { o[f] = c[f] || ""; }); o.group = c.group || ""; return o; }) }); }
+        catch (_) { IDX.qualix.set(String(e.user.sub), { user: e.user, folder: b.folder, contacts: [], failed: true }); }
+        IDX.qdone++; searchRefresh();
+      });
+    })().finally(() => { IDX.qbuilding = null; searchRefresh(); });
+    return IDX.qbuilding;
+  }
+  function searchAll(raw) {
+    const match = makeMatcher(raw);
+    if (!match) return [];
+    const q = String(raw).trim().toLowerCase();
+    const groups = [];
+    const users = (state.users || []).filter((u) => [u.name, u.email].some((v) => String(v || "").toLowerCase().includes(q)));
+    if (users.length) groups.push({ kind: "users", users });
+    for (const e of IDX.entries.values()) {
+      for (const list of e.lists) {
+        const hits = (list.contacts || []).filter(match);
+        if (hits.length) groups.push({ kind: "list", user: e.user, list, hits });
+      }
+    }
+    if (wantQualix()) for (const x of IDX.qualix.values()) {
+      const hits = x.contacts.filter(match);
+      if (hits.length) groups.push({ kind: "qualix", user: x.user, folder: x.folder, hits });
+    }
+    return groups;
+  }
+  let searchTimer = 0;
+  function searchRefresh() { clearTimeout(searchTimer); searchTimer = setTimeout(() => { if (state.tab === "search" && !state.user) renderSearchResults(); }, 120); }
+  function goSearch(q) {
+    state.expand = -1;
+    state.gq = String(q || "").trim();
+    document.getElementById("gq").value = state.gq;
+    if (state.tab === "search" && !state.user && document.getElementById("s-results")) { const sq = document.getElementById("s-q"); if (sq) sq.value = state.gq; renderSearchResults(); buildIndex(false); return; }
+    openTab("search");
+  }
+  function renderSearch() {
+    view.innerHTML = `${pageHead("חיפוש בכל המאגרים", "איש קשר אחד, בכל הרשימות של כל המשתמשים — מקובץ לפי מאגר. לחיצה על תוצאה פותחת אותה ברשימה שלה.", `<button class="btn btn-quiet" id="s-reindex">${ic("refresh", 16)} רענון המאגרים</button>`)}
+      <div class="card">
+        <form class="s-hero" id="s-form"><label class="gsearch">${ic("search")}<input id="s-q" type="search" value="${esc(state.gq)}" placeholder="שם, טלפון, מייל או הערה" aria-label="חיפוש בכל המאגרים"></label><button class="btn btn-primary" type="submit">חיפוש</button></form>
+        <div class="s-opts">
+          <label><input type="checkbox" id="s-qx" ${wantQualix() ? "checked" : ""}> כולל ספרי הטלפונים שבגיבויי קיוליקס (הגיבוי האחרון של כל משתמש)</label>
+          <span id="s-status"></span>
+        </div>
+        <div class="prog" id="s-prog" hidden><i style="width:0"></i></div>
+      </div>
+      <div id="s-results"></div>`;
+    const sq = document.getElementById("s-q");
+    document.getElementById("s-form").onsubmit = (e) => { e.preventDefault(); goSearch(sq.value); };
+    sq.oninput = () => { state.expand = -1; state.gq = sq.value; document.getElementById("gq").value = sq.value; searchRefresh(); };
+    document.getElementById("s-reindex").onclick = () => { IDX.at = null; buildIndex(true); };
+    document.getElementById("s-qx").onchange = (e) => { localStorage.setItem(QX_KEY, e.target.checked ? "1" : "0"); if (e.target.checked && !IDX.building) buildQualix(false); searchRefresh(); };
+    if (!state.gq) sq.focus();
+    renderSearchResults();
+    buildIndex(false);
+  }
+  function renderSearchResults() {
+    const box = document.getElementById("s-results"); if (!box) return;
+    const status = document.getElementById("s-status"), prog = document.getElementById("s-prog");
+    const lists = [...IDX.entries.values()].reduce((n, e) => n + e.lists.length, 0);
+    const contacts = [...IDX.entries.values()].reduce((n, e) => n + e.lists.reduce((m, l) => m + (l.contacts || []).length, 0), 0);
+    const qxContacts = [...IDX.qualix.values()].reduce((n, x) => n + x.contacts.length, 0);
+    const busy = IDX.building || IDX.qbuilding;
+    const pct = IDX.building ? (IDX.total ? IDX.done / IDX.total : 0) : IDX.qbuilding ? (IDX.qtotal ? IDX.qdone / IDX.qtotal : 0) : 1;
+    if (prog) { prog.hidden = !busy; prog.firstElementChild.style.width = Math.round(pct * 100) + "%"; }
+    if (status) status.textContent = IDX.building ? `אוסף מאגרים… ${IDX.done}/${IDX.total} משתמשים` :
+      IDX.qbuilding ? `קורא גיבויי קיוליקס… ${IDX.qdone}/${IDX.qtotal}` :
+      `${IDX.entries.size} משתמשים · ${lists} רשימות · ${contacts.toLocaleString("he")} אנשי קשר${wantQualix() ? ` · ${IDX.qualix.size} ספרי קיוליקס (${qxContacts.toLocaleString("he")})` : ""}${IDX.at ? ` · נאסף ${fmtDate(IDX.at)}` : ""}${IDX.errors ? ` · ${IDX.errors} משתמשים לא נטענו` : ""}`;
+    const q = state.gq;
+    if (!q) { box.innerHTML = `<div class="card empty" style="margin-top:14px"><div class="si">${ic("db", 26)}</div><b>מה מחפשים?</b><p class="muted">הקלידו שם, מספר טלפון, מייל או מילה מתוך ההערה. מספר אפשר להקליד בכל צורה: 050-1234567, 0501234567 או 972501234567.</p></div>`; return; }
+    const groups = searchAll(q);
+    const total = groups.reduce((n, g) => n + (g.hits ? g.hits.length : g.users.length), 0);
+    const dbs = groups.filter((g) => g.kind !== "users").length;
+    const summary = `<div class="s-sum"><span class="chip">${total.toLocaleString("he")} תוצאות</span><span class="chip">${dbs} מאגרים</span>${busy ? '<span class="chip warn">החיפוש ממשיך בזמן האיסוף</span>' : ""}</div>`;
+    if (!groups.length) { box.innerHTML = summary + `<div class="card empty" style="margin-top:14px"><div class="si">${ic("search", 26)}</div><b>לא נמצא “${esc(q)}”</b><p class="muted">${busy ? "עדיין אוספים מאגרים — התוצאות יתעדכנו לבד." : "נסו חלק מהשם, או רק את שבע הספרות האחרונות של המספר."}</p></div>`; return; }
+    const LIMIT = 24;
+    const contactBtn = (c, attrs) => {
+      const phones = PHONE_FIELDS.map((f) => c[f]).filter(Boolean);
+      return `<button class="hit-c" ${attrs}><strong>${hl(c.name || "ללא שם", q)}</strong>${phones.length ? `<span dir="ltr" style="text-align:right">${esc(phones.join(" · "))}</span>` : ""}${c.email ? `<span dir="ltr" style="text-align:right">${hl(c.email, q)}</span>` : ""}${c.note ? `<span>${hl(String(c.note).slice(0, 90), q)}</span>` : ""}</button>`;
+    };
+    box.innerHTML = summary + groups.map((g, gi) => {
+      if (g.kind === "users") return `<div class="card grp"><div class="grp-h" style="--tint:172"><span class="si">${ic("users")}</span><div><b>משתמשים במערכת</b><span>${g.users.length} חשבונות תואמים לפי שם או מייל</span></div></div><div style="padding:14px 18px" class="grid">${g.users.map(userCard).join("")}</div></div>`;
+      const ownerName = g.user.name || g.user.email || "משתמש";
+      const title = g.kind === "list" ? (g.list.name || "ללא שם") : `גיבוי קיוליקס ${folderDateHe(g.folder)}`;
+      const open = g.kind === "list" ? `data-open-list="${esc(g.list.id)}" data-owner="${esc(g.user.sub)}"` : `data-open-backup="${esc(g.folder)}" data-owner="${esc(g.user.sub)}"`;
+      const expanded = state.expand === gi;
+      const hits = expanded ? g.hits : g.hits.slice(0, LIMIT);
+      return `<div class="card grp"><div class="grp-h" style="--tint:${hue(title + ownerName)}"><span class="si">${ic(g.kind === "list" ? "list" : "phone")}</span>
+          <div><b>${esc(title)}</b><span>${g.kind === "list" ? "רשימה" : "ספר הטלפונים מהגיבוי"} של ${esc(ownerName)} · ${g.hits.length} התאמות${g.kind === "list" ? ` מתוך ${(g.list.contacts || []).length}` : ""}</span></div>
+          <div class="acts"><button class="btn btn-quiet btn-sm" ${open}>פתיחת המאגר</button></div></div>
+        <div class="hits">${hits.map((c) => contactBtn(c, `${open} data-hit="${esc(c.name || "")}"`)).join("")}</div>
+        ${g.hits.length > hits.length ? `<div class="grp-more"><button class="linkish" data-expand="${gi}">הצגת כל ${g.hits.length} ההתאמות</button></div>` : ""}</div>`;
+    }).join("");
+    box.querySelectorAll("[data-sub]").forEach((el) => el.onclick = () => openLists(el.dataset.sub));
+    box.querySelectorAll("[data-expand]").forEach((el) => el.onclick = () => { state.expand = Number(el.dataset.expand); renderSearchResults(); });
+    box.querySelectorAll("[data-open-list]").forEach((el) => el.onclick = () => openFromIndex(el.dataset.owner, () => openList(el.dataset.openList, { hit: el.dataset.hit })));
+    box.querySelectorAll("[data-open-backup]").forEach((el) => el.onclick = () => openFromIndex(el.dataset.owner, () => openBackup(el.dataset.openBackup, { preview: true, hit: el.dataset.hit })));
+  }
+  /* מעבר מתוצאת חיפוש: הנתונים כבר באינדקס, ולכן הרשימה נפתחת מיד בלי לחכות לשרת */
+  function openFromIndex(sub, then) {
+    const e = IDX.entries.get(String(sub)); if (!e) return openLists(sub);
+    state.user = e.user; state.lists = e.lists; state.backups = e.backups; state.from = "search";
+    renderNav(); then(); window.scrollTo(0, 0);
+  }
+
+  /* ───────── פרסומות ─────────
+     הבחירה איזו פרסומת מוצגת נעשית בפאנל הניהול של אתגר בחדר. כאן רק מסבירים ומראים תצוגה חיה של
+     המשבצות של אנק״ל, עם אותו ads.js שנטען בדף הבית. */
+  const ADS_SRC = "https://etgarbacheder.com/ads.js";
+  const ADS_PANEL = "https://etgarbacheder.com/yeadmin/new/";
+  let adsLoads = 0;
+  function loadAdsPreview() {
+    const status = (t) => { const st = document.getElementById("ads-status"); if (st) st.textContent = t; };
+    // אם ads.js כבר רץ ויודע לרענן — מבקשים ממנו למלא את המשבצות החדשות; אחרת טוענים אותו מחדש
+    if (window.EtgarAds && typeof window.EtgarAds.refresh === "function") { try { window.EtgarAds.refresh(); status("ads.js פעיל. משבצת בלי פרסומת פעילה מוסתרת באתר, ומסומנת כאן במסגרת ריקה."); return; } catch (_) { } }
+    document.querySelectorAll("script[data-ads-preview]").forEach((s) => s.remove());
+    const s = document.createElement("script");
+    s.src = ADS_SRC + (adsLoads++ ? "?r=" + Date.now() : "");
+    s.defer = true; s.dataset.site = "ankal"; s.dataset.preview = "1"; s.dataset.adsPreview = "1";
+    s.onerror = () => status("ads.js לא נטען (אין חיבור לשרת של אתגר בחדר, או שהקובץ עוד לא קיים שם). באתר המשבצות פשוט נשארות מוסתרות.");
+    s.onload = () => status("ads.js נטען. משבצת בלי פרסומת פעילה מוסתרת באתר, ומסומנת כאן במסגרת ריקה.");
+    document.body.appendChild(s);
+  }
+  function renderAds() {
+    view.innerHTML = `${pageHead("פרסומות", "אילו פרסומות מוצגות באנק״ל — בוחרים בפאנל של אתגר בחדר.", `<a class="btn btn-primary" href="${ADS_PANEL}" target="_blank" rel="noopener">${ic("ext", 16)} לפאנל הפרסומות</a>`)}
+      <div class="cards">
+        <div class="card">
+          <h2>${ic("ads")} איך זה עובד</h2>
+          <ol class="ad-steps">
+            <li>נכנסים ל<a href="${ADS_PANEL}" target="_blank" rel="noopener">ניהול של אתגר בחדר</a>, ללשונית <b>פרסומות</b>.</li>
+            <li>בוחרים לכל משבצת של האתר <b>ankal</b> איזו פרסומת תופיע (או אף אחת).</li>
+            <li>השינוי מופיע באנק״ל מיד, בלי פריסה ובלי לגעת בקוד.</li>
+          </ol>
+          <p class="muted" style="margin-top:12px">משבצת שאין לה פרסומת לא תופסת מקום בדף. בתוכנה למחשב לא מוצגות פרסומות כלל — רק באתר.</p>
+        </div>
+        <div class="card">
+          <h2>${ic("overview")} המשבצות של אנק״ל</h2>
+          <div class="tbl-wrap"><table><thead><tr><th>משבצת</th><th>גודל</th><th>איפה</th></tr></thead><tbody>
+            <tr><td dir="ltr" style="text-align:right">ankal-bottom</td><td dir="ltr" style="text-align:right">728×90</td><td class="wrap">פס עדין בתחתית דף הבית</td></tr>
+            <tr><td dir="ltr" style="text-align:right">ankal-side</td><td dir="ltr" style="text-align:right">300×250</td><td class="wrap">מתחת לתפריט בעמוד "עזרה והסברים"</td></tr>
+          </tbody></table></div>
+        </div>
+        <div class="card" style="grid-column:1/-1">
+          <h2>${ic("refresh")} תצוגה חיה</h2>
+          <p class="sub" id="ads-status">טוען את ads.js…</p>
+          <div style="display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));align-items:start">
+            <div class="ad-frame"><small><span>ankal-bottom</span><span dir="ltr">728×90</span></small><div data-etgar-ad="ankal-bottom" data-size="728x90"></div><div class="ad-empty">אין כרגע פרסומת פעילה במשבצת הזו</div></div>
+            <div class="ad-frame"><small><span>ankal-side</span><span dir="ltr">300×250</span></small><div data-etgar-ad="ankal-side" data-size="300x250"></div><div class="ad-empty">אין כרגע פרסומת פעילה במשבצת הזו</div></div>
+          </div>
+          <div class="row-actions"><button class="btn btn-secondary" id="ads-reload">${ic("refresh", 16)} טעינה מחדש</button></div>
+        </div>
+      </div>`;
+    document.getElementById("ads-reload").onclick = () => renderAds();
+    loadAdsPreview();
+  }
+
   /* ───────── הרשימות של משתמש ───────── */
 
   async function openLists(sub) {
     state.user = state.users.find((u) => String(u.sub) === String(sub)) || { sub };
-    state.list = null;
+    state.list = null; if (state.tab === "search") state.from = "search";
+    renderNav();
     view.innerHTML = `<div class="load">טוען רשימות…</div>`;
     try {
       const data = await api("adminUserLists", { sub });
       state.lists = data.lists || []; state.backups = data.backups || [];
+      if (state.user.sub) IDX.entries.set(String(state.user.sub), { user: state.user, lists: state.lists, backups: state.backups });
       const name = state.user.name || state.user.email || "משתמש";
       const totalContacts = state.lists.reduce((n, l) => n + (l.contacts || []).length, 0);
-      const folderDate = (f) => { const m = /^(\d{4})-(\d{2})-(\d{2})_(\d{2})-(\d{2})-(\d{2})$/.exec(f); return m ? `${m[3]}.${m[2]}.${m[1]} ${m[4]}:${m[5]}` : f; };
+      const folderDate = folderDateHe;
       const CAT_HE = { phonebook: "אנשי קשר", callog: "שיחות", schedule: "לוח שנה", memo: "פתקים", playlist: "השמעה", udb: "חיזוי", settings: "הגדרות" };
       view.innerHTML = `
-        ${crumbs([{ label: "משתמשים", go: "users" }, { label: name }])}
-        <div class="panel">
+        ${crumbs(baseCrumbs().concat([{ label: name }]))}
+        <div class="card">
           <div class="u-head">
             <h2>${esc(name)}</h2>
+            ${state.user.blocked ? '<span class="chip bad">סנכרון חסום</span>' : ""}
             <span class="spacer"></span>
             <button class="btn btn-secondary" id="block-btn">${state.user.blocked ? "ביטול חסימת סנכרון" : "חסימת סנכרון"}</button>
           </div>
-          <p>${esc(state.user.email || "")} · ${state.lists.length} רשימות · ${totalContacts.toLocaleString("he")} אנשי קשר · ${state.backups.length} גיבויי קיוליקס בשרת · הצטרפות: ${esc(fmtDate(state.user.createdAt))}</p>
+          <p class="muted" style="font-size:13px"><span dir="ltr">${esc(state.user.email || "")}</span> · ${state.lists.length} רשימות · ${totalContacts.toLocaleString("he")} אנשי קשר · ${state.backups.length} גיבויי קיוליקס בשרת · הצטרפות: ${esc(fmtDate(state.user.createdAt))}</p>
+          <h3 class="sub-h">רשימות</h3>
           <div class="grid">${state.lists.map((list) => `
             <button class="u" style="--tint:${hue(list.name)}" data-list="${esc(list.id)}">
               <span class="u-pic">${esc(initial(list.name || "רשימה"))}</span>
@@ -453,8 +878,8 @@
           <h3 class="sub-h">גיבויי קיוליקס בשרת</h3>
           <div class="grid">${state.backups.map((b) => `
             <button class="u" style="--tint:${hue(b.folder)}" data-backup="${esc(b.folder)}">
-              <span class="u-pic">☏</span>
-              <span class="u-copy"><strong>${esc(folderDate(b.folder))}</strong><span dir="ltr">${esc(b.folder)}</span>
+              <span class="u-pic">${ic("phone", 18)}</span>
+              <span class="u-copy"><strong>${esc(folderDate(b.folder))}</strong><span dir="ltr" style="text-align:right">${esc(b.folder)}</span>
                 <span>${b.files} קבצים · ${esc(b.storage || "")} · ${esc((b.categories || []).map((c) => CAT_HE[c] || c).join(", "))}</span></span>
             </button>`).join("") || '<p class="muted">אין גיבויים בשרת. גיבוי עולה מהתוכנה אחרי כניסה עם Google.</p>'}
           </div>
@@ -464,7 +889,7 @@
       view.querySelectorAll("[data-list]").forEach((el) => el.onclick = () => openList(el.dataset.list));
       view.querySelectorAll("[data-backup]").forEach((el) => el.onclick = () => openBackup(el.dataset.backup));
     } catch (error) {
-      view.innerHTML = `${crumbs([{ label: "משתמשים", go: "users" }])}<div class="panel"><div class="err">${esc(error.message)}</div></div>`;
+      view.innerHTML = `${crumbs(baseCrumbs())}<div class="card"><div class="err">${esc(error.message)}</div></div>`;
       bindCrumbs();
     }
   }
@@ -518,18 +943,17 @@
     const end = Uint8Array.from([0x50, 0x4b, 0x05, 0x06, ...u16(0), ...u16(0), ...u16(entries.length), ...u16(entries.length), ...u32(cdSize), ...u32(offset), ...u16(0)]);
     return new Blob([...parts, ...central, end], { type: "application/zip" });
   }
-  const folderDateHe = (f) => { const m = /^(\d{4})-(\d{2})-(\d{2})_(\d{2})-(\d{2})-(\d{2})$/.exec(f); return m ? `${m[3]}.${m[2]}.${m[1]} ${m[4]}:${m[5]}` : f; };
-  function openBackup(folder) {
+  function folderDateHe(f) { const m = /^(\d{4})-(\d{2})-(\d{2})_(\d{2})-(\d{2})-(\d{2})$/.exec(f); return m ? `${m[3]}.${m[2]}.${m[1]} ${m[4]}:${m[5]}` : f; }
+  function openBackup(folder, opts = {}) {
     const b = (state.backups || []).find((x) => x.folder === folder); if (!b) return;
     const userName = state.user.name || state.user.email || "משתמש";
     view.innerHTML = `
-      ${crumbs([{ label: "משתמשים", go: "users" }, { label: userName, go: "lists" }, { label: "גיבוי " + folderDateHe(folder) }])}
-      <div class="panel">
-        <h2>גיבוי קיוליקס · ${esc(folderDateHe(folder))}</h2>
-        <p dir="ltr" style="text-align:right">${esc(folder)}</p>
-        <p>${b.files} קבצים · ${esc(b.storage || "")} · של ${esc(userName)}</p>
+      ${crumbs(baseCrumbs().concat([{ label: userName, go: "lists" }, { label: "גיבוי " + folderDateHe(folder) }]))}
+      <div class="card">
+        <div class="u-head"><h2>גיבוי קיוליקס · ${esc(folderDateHe(folder))}</h2></div>
+        <p class="muted" style="font-size:13px"><span dir="ltr">${esc(folder)}</span> · ${b.files} קבצים · ${esc(b.storage || "")} · של ${esc(userName)}</p>
         <div class="row-actions">
-          <button class="btn btn-primary" id="bk-download">⤓ הורדת הגיבוי (ZIP)</button>
+          <button class="btn btn-primary" id="bk-download">${ic("download", 16)} הורדת הגיבוי (ZIP)</button>
           <button class="btn btn-secondary" id="bk-preview">תצוגה מקדימה של התוכן</button>
         </div>
         <p id="bk-status" class="muted" style="margin-top:10px"></p>
@@ -540,6 +964,7 @@
     bindCrumbs();
     document.getElementById("bk-download").onclick = () => downloadBackup(b);
     document.getElementById("bk-preview").onclick = () => previewBackup(b);
+    if (opts.preview) previewBackup(b, opts.hit);
   }
   async function downloadBackup(b) {
     const status = document.getElementById("bk-status"), names = b.names || [];
@@ -551,13 +976,18 @@
       status.textContent = `הורדו ${names.length} קבצים. להחזרה לכרטיס: לחלץ את התיקייה ${b.folder} לתוך ibphone בכרטיס, ובטלפון שחזור.`;
     } catch (error) { status.textContent = "ההורדה נכשלה: " + error.message; }
   }
-  async function previewBackup(b) {
+  async function previewBackup(b, hit) {
     const box = document.getElementById("bk-preview-box"), status = document.getElementById("bk-status"), Q = window.ANKAL_QUALIX;
     if (!Q) { status.textContent = "ספריית הפענוח (qualix.js) לא נטענה."; return; }
     const names = b.names || [], has = (n) => names.includes(n), parts = [];
     try {
       status.textContent = "קורא את הגיבוי…";
-      if (has("phonebook.ib")) { const pb = Q.parsePhonebook(await fetchBackupFile(state.user.sub, b.folder, "phonebook.ib")); parts.push(`<h3 class="sub-h">אנשי קשר (${pb.contacts.length})</h3><div class="tbl-wrap"><table><thead><tr><th>שם</th><th>נייד</th><th>בית</th><th>קבוצה</th></tr></thead><tbody>${pb.contacts.slice(0, 300).map((c) => `<tr><td>${esc(c.name)}</td><td dir="ltr">${esc(c.mobile)}</td><td dir="ltr">${esc(c.home)}</td><td>${esc(c.group)}</td></tr>`).join("")}</tbody></table></div>${pb.contacts.length > 300 ? '<p class="muted">מוצגים 300 הראשונים.</p>' : ""}`); }
+      if (has("phonebook.ib")) {
+        const pb = Q.parsePhonebook(await fetchBackupFile(state.user.sub, b.folder, "phonebook.ib"));
+        // מתוצאת חיפוש: איש הקשר שחיפשו עולה לראש הטבלה ומסומן
+        const rows = hit ? pb.contacts.slice().sort((x, y) => (y.name === hit) - (x.name === hit)) : pb.contacts;
+        parts.push(`<h3 class="sub-h">אנשי קשר (${pb.contacts.length})</h3><div class="tbl-wrap"><table><thead><tr><th>שם</th><th>נייד</th><th>בית</th><th>קבוצה</th></tr></thead><tbody>${rows.slice(0, 300).map((c) => `<tr class="${hit && c.name === hit ? "hit" : ""}"><td>${esc(c.name)}</td><td dir="ltr">${esc(c.mobile)}</td><td dir="ltr">${esc(c.home)}</td><td>${esc(c.group)}</td></tr>`).join("")}</tbody></table></div>${pb.contacts.length > 300 ? '<p class="muted">מוצגים 300 הראשונים.</p>' : ""}`);
+      }
       if (has("schedule.ib")) { const ev = Q.parseSchedule(await fetchBackupFile(state.user.sub, b.folder, "schedule.ib")).events; parts.push(`<h3 class="sub-h">לוח שנה (${ev.length})</h3><div class="tbl-wrap"><table><thead><tr><th>תאריך</th><th>שעה</th><th>כותרת</th></tr></thead><tbody>${ev.slice().sort((x, y) => (x.date + x.time).localeCompare(y.date + y.time)).slice(0, 300).map((e) => `<tr><td dir="ltr">${esc(e.date)}</td><td dir="ltr">${esc(e.time)}</td><td>${esc(e.title)}</td></tr>`).join("")}</tbody></table></div>`); }
       // הפתקים עצמם, לא רק השמות: נמשכים בקבוצות של שישה במקביל (כל קובץ הוא בקשה לסקריפט)
       const memoNames = names.filter((n) => /^MEMO_.*\.txt$/i.test(n)).sort().reverse();
@@ -569,31 +999,33 @@
           done += batch.length; status.textContent = `קורא פתקים… ${done}/${memoNames.length}`;
         }
         const memoDate = (n) => { const m = /MEMO_(\d{4})(\d{2})(\d{2})_(\d{2})(\d{2})/.exec(n); return m ? `${m[3]}.${m[2]}.${m[1]} ${m[4]}:${m[5]}` : n; };
-        parts.push(`<h3 class="sub-h">פתקים (${memos.length})</h3><div class="grid">${memos.map((m) => `<div class="u" style="--tint:${hue(m.name)};align-items:flex-start"><span class="u-copy" style="min-width:0"><strong>${esc(memoDate(m.name))}</strong><span dir="auto" style="white-space:pre-wrap;overflow:visible;text-overflow:clip;color:var(--text);font-size:13px;line-height:1.5">${esc(m.text) || "(ריק)"}</span></span></div>`).join("")}</div>`);
+        parts.push(`<h3 class="sub-h">פתקים (${memos.length})</h3><div class="grid">${memos.map((m) => `<div class="u" style="--tint:${hue(m.name)};align-items:flex-start;cursor:default"><span class="u-copy" style="min-width:0"><strong>${esc(memoDate(m.name))}</strong><span dir="auto" style="white-space:pre-wrap;color:var(--a-text);font-size:13px;line-height:1.5">${esc(m.text) || "(ריק)"}</span></span></div>`).join("")}</div>`);
       }
+      if (!document.body.contains(box)) return;
       box.innerHTML = parts.join("") || '<p class="muted">אין בגיבוי קבצים שאפשר להציג.</p>'; status.textContent = "";
+      const row = box.querySelector("tr.hit"); if (row) row.scrollIntoView({ block: "center" });
     } catch (error) { status.textContent = "התצוגה המקדימה נכשלה: " + error.message; }
   }
 
   /* ───────── אנשי הקשר ברשימה ───────── */
 
-  function openList(listId) {
+  function openList(listId, opts = {}) {
     state.list = state.lists.find((l) => l.id === listId);
     if (!state.list) return;
     const contacts = state.list.contacts || [];
     const userName = state.user.name || state.user.email || "משתמש";
     const columns = FIELDS.filter((f) => contacts.some((c) => c[f]));
     view.innerHTML = `
-      ${crumbs([{ label: "משתמשים", go: "users" }, { label: userName, go: "lists" }, { label: state.list.name }])}
-      <div class="panel">
-        <h2>${esc(state.list.name || "ללא שם")}</h2>
-        <p>${contacts.length} אנשי קשר · של ${esc(userName)}</p>
+      ${crumbs(baseCrumbs().concat([{ label: userName, go: "lists" }, { label: state.list.name }]))}
+      <div class="card">
+        <div class="u-head"><h2>${esc(state.list.name || "ללא שם")}</h2><span class="spacer"></span>${state.from === "search" ? '<button class="btn btn-quiet" data-go="search">← חזרה לתוצאות החיפוש</button>' : ""}</div>
+        <p class="muted" style="font-size:13px">${contacts.length} אנשי קשר · של ${esc(userName)}</p>
         <div class="row-actions">
-          <button class="btn btn-primary" data-x="vcf">⤓ ייצוא VCF</button>
-          <button class="btn btn-secondary" data-x="csv">⤓ ייצוא CSV</button>
-          <button class="btn btn-secondary" data-x="xlsx">⤓ ייצוא Excel</button>
+          <button class="btn btn-primary" data-x="vcf">${ic("download", 16)} ייצוא VCF</button>
+          <button class="btn btn-secondary" data-x="csv">ייצוא CSV</button>
+          <button class="btn btn-secondary" data-x="xlsx">ייצוא Excel</button>
         </div>
-        <div class="adm-search" style="margin-top:15px"><span>⌕</span>
+        <div class="filter" style="margin-top:15px">${ic("search", 16)}
           <input id="list-q" type="search" placeholder="חיפוש בתוך הרשימה…"></div>
         <div class="tbl-wrap">
           <table>
@@ -606,18 +1038,22 @@
     bindCrumbs();
     view.querySelectorAll("[data-x]").forEach((el) => el.onclick = () => exportList(el.dataset.x));
     const rows = document.getElementById("list-rows");
+    const hit = opts.hit || "";
     const renderRows = (q) => {
       const query = String(q || "").trim().toLowerCase();
       const shown = query ? contacts.filter((c) => FIELDS.some((f) => String(c[f] || "").toLowerCase().includes(query))) : contacts;
-      rows.innerHTML = shown.map((c) => `<tr>${columns.map((f) => `<td class="${f === "note" ? "wrap" : ""}">${esc(c[f] || "—")}</td>`).join("")}</tr>`).join("")
+      rows.innerHTML = shown.map((c) => `<tr class="${hit && c.name === hit ? "hit" : ""}">${columns.map((f) => `<td class="${f === "note" ? "wrap" : ""}">${esc(c[f] || "—")}</td>`).join("")}</tr>`).join("")
         || `<tr><td colspan="${columns.length}" class="muted">אין התאמות.</td></tr>`;
     };
     renderRows("");
     document.getElementById("list-q").oninput = (e) => renderRows(e.target.value);
+    // מתוצאת חיפוש: גוללים לשורה של איש הקשר ומסמנים אותה, והרשימה המלאה נשארת מסביב
+    if (hit) { const row = rows.querySelector("tr.hit"); if (row) setTimeout(() => row.scrollIntoView({ block: "center" }), 30); }
   }
 
   /* ───────── ניווט ───────── */
 
+  function baseCrumbs() { return state.from === "search" ? [{ label: "חיפוש בכל המאגרים", go: "search" }] : [{ label: "משתמשים", go: "users" }]; }
   function crumbs(parts) {
     return `<div class="crumbs">${parts.map((p, i) => (i ? "<span>›</span>" : "") +
       (p.go ? `<button data-go="${p.go}">${esc(p.label)}</button>` : `<span>${esc(p.label)}</span>`)).join("")}</div>`;
@@ -625,6 +1061,7 @@
   function bindCrumbs() {
     view.querySelectorAll("[data-go]").forEach((el) => el.onclick = () => {
       if (el.dataset.go === "users") openTab("users");
+      if (el.dataset.go === "search") openTab("search");
       if (el.dataset.go === "lists") openLists(state.user.sub);
     });
   }
@@ -682,6 +1119,19 @@
   }
 
   /* ───────── התחלה ───────── */
+
+  document.getElementById("menu-btn").innerHTML = ic("menu", 22);
+  document.getElementById("gsearch-ic").innerHTML = ic("search");
+  document.getElementById("menu-btn").onclick = () => document.body.classList.toggle("nav-open");
+  document.getElementById("shade").onclick = () => document.body.classList.remove("nav-open");
+  document.getElementById("gsearch").onsubmit = (e) => { e.preventDefault(); goSearch(document.getElementById("gq").value); };
+  document.getElementById("gq").addEventListener("input", (e) => { if (state.tab === "search" && !state.user) { state.gq = e.target.value; const sq = document.getElementById("s-q"); if (sq) sq.value = e.target.value; searchRefresh(); } });
+  // "/" או Ctrl+K — קפיצה לחיפוש בכל המאגרים מכל מסך
+  document.addEventListener("keydown", (e) => {
+    if (document.body.classList.contains("locked")) return;
+    const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName || "");
+    if ((e.key === "/" && !typing) || (e.key.toLowerCase() === "k" && (e.ctrlKey || e.metaKey))) { e.preventDefault(); document.getElementById("gq").focus(); }
+  });
 
   // כפתור צף "למעלה" — הטבלאות של רשימה גדולה ארוכות מאוד
   const toTop = document.createElement("button"); toTop.className = "to-top"; toTop.hidden = true; toTop.textContent = "↑"; toTop.title = "למעלה"; toTop.setAttribute("aria-label", "למעלה"); document.body.appendChild(toTop);

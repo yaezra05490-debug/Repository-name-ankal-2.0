@@ -15,6 +15,9 @@
     # CSP מלא דורש התאמות ל-GTM ולכניסת Google, אבל frame-ancestors בטוח תמיד.
     X-Frame-Options = "DENY"
     Content-Security-Policy = "frame-ancestors 'none'"
+    # פרסומות אתגר בחדר: ads.js נטען מ-https://etgarbacheder.com. כרגע אין script-src/img-src/connect-src,
+    # ולכן הכול מותר. אם יתווסף כאן CSP מלא — חובה לכלול https://etgarbacheder.com ב-script-src,
+    # img-src, connect-src ו-frame-src (וגם את GTM ואת כניסת Google).
 
 [[redirects]]
   from = "/app"
