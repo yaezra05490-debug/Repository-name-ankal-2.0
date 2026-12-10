@@ -5,7 +5,7 @@
 
 ## 1) מבנה הפרויקט
 
-- אתר Netlify: https://aivr-anshak.netlify.app/
+- האתר: https://aivr.co.il/ankal/ (מ-09/12/2026 בקלאודפלייר, Worker ankal; aivr-anshak.netlify.app = שער שמפנה לשם)
 - קובץ Netlify Function: netlify/functions/ankal-api.mjs
 - קובץ Apps Script: apps-script/Code.gs
 - קובץ תצורה: app-config.json
@@ -13,8 +13,8 @@
 
 ## 2) קישורים עיקריים
 
-### אתר Netlify
-https://aivr-anshak.netlify.app/
+### האתר
+https://aivr.co.il/ankal/
 
 ### Netlify Dashboard
 https://app.netlify.com/sites/aivr-anshak

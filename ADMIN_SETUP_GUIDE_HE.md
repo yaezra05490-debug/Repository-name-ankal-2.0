@@ -7,7 +7,7 @@
 1. צרו פרויקט Google Cloud ופתחו OAuth consent screen.
 2. הגדירו שם אפליקציה וכתובת תמיכה. היקפי ההרשאה הם `openid`, `email`, `profile` בלבד.
 3. צרו OAuth Client מסוג Web application.
-4. הוסיפו Authorized JavaScript origin: `https://aivr-anshak.netlify.app`.
+4. הוסיפו Authorized JavaScript origins: `https://aivr.co.il` (הכתובת הראשית מ-12/2026) ו־`https://aivr-anshak.netlify.app`.
 5. הדביקו את ה־Web Client ID ב־`src/config.js` במקום `PASTE_GOOGLE_WEB_CLIENT_ID_HERE`.
 6. צרו OAuth Client נוסף מסוג Desktop app והדביקו אותו ב־`app-config.json` במקום `PASTE_GOOGLE_DESKTOP_CLIENT_ID_HERE`.
 7. **גם את ה־Client secret של אותו לקוח Desktop.** גוגל דורשת אותו בהחלפת הקוד לטוקן, גם עם PKCE — בלעדיו הכניסה מהתוכנה נכשלת עם `client_secret is missing`. מדביקים ב־`googleDesktopClientSecret`.
