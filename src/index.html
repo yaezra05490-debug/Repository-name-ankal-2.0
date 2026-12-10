@@ -40,8 +40,8 @@
       <div class="hero-visual" aria-hidden="true"><div class="glow"></div><div class="mock-window"><div class="mock-top"><i></i><i></i><i></i><b>אנשי קשר</b></div><div class="mock-grid"><article><strong>דוד כהן</strong><span>050-1234567</span><em>נשמר</em></article><article><strong>משה לוי</strong><span>02-5551234</span><em>נשמר</em></article><article class="mock-active"><strong>שרה ישראלי</strong><span>052-7654321</span><em>בודק כפולים…</em></article><article><strong>חיים אברהם</strong><span>03-5558877</span><em>נשמר</em></article></div></div></div>
     </main>
     <section class="feature-strip" aria-label="יכולות מרכזיות"><article><span>01</span><h2>מייבאים</h2><p>VCF, Excel או CSV עם בחירת גיליון ושורת כותרות.</p></article><article><span>02</span><h2>מסדרים</h2><p>עריכה מהירה, החלפה מרובה ותיקון מספרים ישראליים.</p></article><article><span>03</span><h2>בודקים</h2><p>איתור כפולים עם החלטה ברורה בכל מקרה שאינו ודאי.</p></article><article><span>04</span><h2>מייצאים</h2><p>קובץ נקי ומוכן לטלפון, ל־Excel או ל־CSV.</p></article></section>
-    <!-- משבצת פרסומת של אתגר בחדר (נבחרת בפאנל הניהול שלהם). ריקה = מוסתרת. -->
-    <div class="etgar-ad-bottom" data-etgar-ad="ankal-bottom" data-size="728x90" data-style="promo"></div>
+    <!-- איזיקליק הידר 1800×300 אחרי 4 השלבים — במקום מודעת אתגר בחדר (11/12, הבעלים). נטען רק באתר, לא בתוכנה למחשב. ריקה = מוסתרת. -->
+    <div class="ec-ad-bottom" id="ec-ad-bottom"></div>
     <footer style="text-align:center;padding:20px 20px 36px;color:#8fa0b8"><a href="terms.html" style="color:inherit">תנאי שימוש</a> · <a href="privacy.html" style="color:inherit">מדיניות פרטיות</a></footer>
   </section>
 
@@ -155,6 +155,7 @@
 <script src="privacy.js" defer></script>
 <!-- פרסומות אתגר בחדר — החוזה: <script src="https://etgarbacheder.com/ads.js" defer data-site="ankal"></script>
      נטען רק באתר. התוכנה למחשב פותחת את אותו קובץ מהדיסק (file://, electronAPI), ושם אין פרסומות ואין תלות ברשת. -->
+<script>(function(){if(location.protocol==="file:"||window.electronAPI)return;var b=document.getElementById("ec-ad-bottom");if(b){var e=document.createElement("script");e.src="https://easy-click.online/wp-content/plugins/easy-click/ads.js?ref=95&slot=header";b.appendChild(e);}})();</script>
 <script>(function(){if(location.protocol==="file:"||window.electronAPI)return;var s=document.createElement("script");s.src="https://etgarbacheder.com/ads.js";s.defer=true;s.setAttribute("data-site","ankal");document.body.appendChild(s);})();</script>
 </body>
 </html>
