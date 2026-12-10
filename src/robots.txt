@@ -5,4 +5,4 @@ Allow: /
 # ההגנה האמיתית היא הכתובת הסודית ב-netlify.toml ובדיקת ADMIN_EMAIL בשרת.
 Disallow: /YAEZRA/
 
-Sitemap: https://aivr-anshak.netlify.app/sitemap.xml
+Sitemap: https://aivr.co.il/ankal/sitemap.xml

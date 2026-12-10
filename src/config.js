@@ -8,7 +8,7 @@
    אין להכניס כאן סיסמה, מפתח סודי או הרשאה ל-Google Drive.
    ================================================================ */
 window.ANKAL_CONFIG = Object.freeze({
-  SITE_URL: "https://aivr-anshak.netlify.app",
+  SITE_URL: "https://aivr.co.il/ankal",
 
   // הדביקו כאן Google OAuth Web Client ID. השאירו ריק עד שמגדירים כניסה.
   GOOGLE_WEB_CLIENT_ID: "149781710735-vneicgr2u83qbdrbkhfpkcljoi8knej2.apps.googleusercontent.com",

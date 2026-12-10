@@ -10,7 +10,7 @@ import * as server from "./lib/ankal-server.mjs";
 
 const APPS_SCRIPT_URL = process.env.APPS_SCRIPT_URL || "https://script.google.com/macros/s/AKfycbxPc9F_6BUF593fe4qUtCTI-o2qXue_lt6MV6BtV5ujob3ouLa6uYJUYcBK2bN-wL1ahQ/exec";
 
-const allowedOrigins = new Set(["https://aivr-anshak.netlify.app", "http://localhost:8888", "http://localhost:3000"]);
+const allowedOrigins = new Set(["https://aivr.co.il", "https://aivr-anshak.netlify.app", "http://localhost:8888", "http://localhost:3000"]);
 const LOCAL_ONLY = new Set(["adminServerMode"]); // תמיד בנטליפי: זה המתג עצמו
 
 /* מצב השרת נקרא מהגיליון. במופע קר הקריאה לוקחת כשנייה (טוקן + גיליון), ולכן היא מתחילה כבר בעליית המופע,
@@ -26,7 +26,7 @@ async function resolveMode() {
 
 export default async (request) => {
   const origin = request.headers.get("origin") || "";
-  const headers = { "Content-Type": "application/json; charset=utf-8", "Access-Control-Allow-Origin": allowedOrigins.has(origin) ? origin : "https://aivr-anshak.netlify.app", "Access-Control-Allow-Headers": "Content-Type", "Access-Control-Allow-Methods": "POST, OPTIONS", "Vary": "Origin" };
+  const headers = { "Content-Type": "application/json; charset=utf-8", "Access-Control-Allow-Origin": allowedOrigins.has(origin) ? origin : "https://aivr.co.il", "Access-Control-Allow-Headers": "Content-Type", "Access-Control-Allow-Methods": "POST, OPTIONS", "Vary": "Origin" };
   if (request.method === "OPTIONS") return new Response("", { status: 204, headers });
   if (request.method !== "POST") return json({ ok: false, error: "METHOD_NOT_ALLOWED" }, 405, headers);
   let raw, req;
